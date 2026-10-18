@@ -1,0 +1,42 @@
+/* Navigation Bar Component */
+
+<header class="rr-header" id="rr-header">
+  <div class="rr-header__inner">
+    <a class="rr-brand" href="index.html" aria-label="Ruby Roman Services LLP home">
+      <img src="assets/logo/RRlogo.png" alt="Ruby Roman" class="rr-brand__logo">
+    </a>
+
+    <button class="rr-menu-toggle" type="button" aria-label="Open navigation menu"
+      aria-expanded="false" aria-controls="rr-primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="rr-nav" id="rr-primary-nav" aria-label="Main navigation">
+      <a class="rr-nav__link" href="index.html">Home</a>
+      <a class="rr-nav__link" href="about.html">About Us</a>
+      <div class="rr-nav__group">
+        <button class="rr-nav__link rr-nav__dropdown-toggle" type="button"
+          aria-expanded="false" aria-controls="rr-services-menu">
+          Services <span class="rr-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="rr-dropdown" id="rr-services-menu">
+          <a href="elevator-services.html">Elevator Solutions</a>
+          <a href="solar-services.html">Rooftop Solar EPC</a>
+          <a href="contact.html?service=fire-safety">Fire &amp; Safety Enquiries</a>
+        </div>
+      </div>
+      <a class="rr-nav__link" href="reviews.html">Reviews</a>
+      <a class="rr-nav__link" href="contact.html">Contact</a>
+    </nav>
+
+    <div class="rr-header__actions">
+      <a class="rr-phone" href="tel:+919922939275" aria-label="Call Ruby Roman Services LLP">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.2 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 3.18 2 2 0 0 1 4.11 1h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 8.92a16 16 0 0 0 6 6l1.29-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.57 2.8.69A2 2 0 0 1 22 16.92Z"/></svg>
+        <span>+91 99229 39275</span>
+      </a>
+      <a class="rr-quote-button" href="contact.html#inquiry">
+        Get a Quote <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</header>
