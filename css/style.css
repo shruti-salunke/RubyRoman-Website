@@ -9,8 +9,8 @@
   --rr-cream: #f7f0e3;
   --rr-gold: #d7b77b;
   --rr-nav-height: 88px;
-  --rr-footer-image: url("../assets/footer-landscape.jpg");
-  --rr-footer-image-opacity: .32;
+  --rr-footer-image: url("../assets/images/home/foot.jpg");
+  --rr-footer-image-opacity: .80;
   --rr-content-width: 1240px;
 }
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }
@@ -43,9 +43,8 @@ body { margin: 0; }
   gap: clamp(14px, 2vw, 32px);
 }
 .rr-brand { flex: 0 0 auto; display: inline-flex; align-items: center; }
-.rr-brand__logo { display: block; width: clamp(175px, 18vw, 235px); height: auto; max-height: 66px; object-fit: contain; }
-/* The provided logo has a white background. Keep it on a light logo plate in both states. */
-.rr-brand { background: rgba(255,255,255,.92); border-radius: 5px; padding: 5px 8px; }
+.rr-brand__logo { display: block; width: clamp(220px, 21vw, 275px); height: auto; max-height: 78px; object-fit: contain; }
+.rr-brand { background: transparent; border-radius: 0; padding: 0; }
 .rr-nav { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 1.7vw, 28px); }
 .rr-nav__link {
   position: relative; display: inline-flex; align-items: center; gap: 8px;
@@ -108,7 +107,7 @@ body { margin: 0; }
   filter: blur(13px); opacity: .65; pointer-events: none;
 }
 .rr-footer__content { display: grid; grid-template-columns: 1.2fr .7fr .95fr 1.25fr; gap: clamp(26px, 4vw, 64px); padding-bottom: 38px; }
-.rr-footer__brand img { display: block; width: min(220px, 100%); height: auto; padding: 6px 8px; background: rgba(255,255,255,.95); border-radius: 4px; }
+.rr-footer__brand img { display: block; width: min(220px, 100%); height: auto; padding: 0; background: transparent; border-radius: 0; filter: drop-shadow(0 2px 10px rgba(30, 0, 4, .18)); }
 .rr-footer__tagline { margin: 10px 0 14px; color: #f0cf8c; font-size: 12px; letter-spacing: .04em; }
 .rr-footer__description { max-width: 260px; margin: 0; color: rgba(255,255,255,.82); font-size: 13px; line-height: 1.75; }
 .rr-footer__column h2 { margin: 4px 0 18px; color: #fff; font-size: 14px; font-weight: 650; letter-spacing: .02em; }
@@ -131,7 +130,7 @@ body { margin: 0; }
 
 @media (max-width: 1120px) {
   .rr-header__inner { width: calc(100% - 36px); gap: 14px; }
-  .rr-brand__logo { width: 175px; }
+  .rr-brand__logo { width: 205px; max-height: 66px; }
   .rr-nav { gap: 14px; }
   .rr-header__actions { gap: 10px; }
   .rr-phone span { display: none; }
@@ -163,7 +162,16 @@ body { margin: 0; }
   .rr-brand { padding: 4px 5px; }
   .rr-brand__logo { width: 138px; }
   .rr-quote-button { gap: 7px; padding: 11px 12px; }
-  .rr-footer__content { grid-template-columns: 1fr; gap: 30px; }
+  .rr-footer__content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "brand brand" "quick services" "contact contact";
+    gap: 22px 18px;
+    padding-bottom: 24px;
+  }
+  .rr-footer__brand-column { grid-area: brand; }
+  .rr-footer__content > .rr-footer__column:nth-of-type(2) { grid-area: quick; }
+  .rr-footer__content > .rr-footer__column:nth-of-type(3) { grid-area: services; }
+  .rr-footer__content > .rr-footer__contact { grid-area: contact; }
   .rr-footer__brand img { width: 200px; }
   .rr-footer__bottom { align-items: flex-start; }
   .rr-footer__bottom p { max-width: 80%; line-height: 1.6; }
@@ -172,3 +180,195 @@ body { margin: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* =========================================================
+   RubyRoman mobile refinement — navbar and footer
+   ========================================================= */
+@media (max-width: 820px) {
+  .rr-header__inner { gap: 10px; }
+  .rr-header__actions { gap: 8px; }
+  .rr-menu-toggle { flex: 0 0 42px; }
+  .rr-nav { max-height: calc(100dvh - var(--rr-nav-height)); overflow-y: auto; }
+  .rr-nav__link { min-height: 44px; }
+  .rr-dropdown a { display: block; min-height: 42px; }
+}
+
+@media (max-width: 560px) {
+  :root { --rr-nav-height: 68px; }
+  .rr-header__inner { width: calc(100% - 24px); gap: 8px; }
+  .rr-brand { padding: 3px 4px; }
+  .rr-brand__logo { width: clamp(112px, 35vw, 138px); max-height: 48px; }
+  .rr-quote-button { gap: 5px; padding: 10px 10px; font-size: 10px; }
+  .rr-menu-toggle { width: 40px; height: 40px; flex-basis: 40px; padding: 8px; }
+  .rr-nav { padding: 8px 18px 16px; }
+  .rr-footer { padding-top: 40px; }
+  .rr-container { width: calc(100% - 32px); }
+  .rr-footer__content { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-bottom: 28px; }
+  .rr-footer__brand img { width: 155px; padding: 4px 5px; }
+  .rr-footer__tagline { margin: 8px 0 10px; font-size: 11px; }
+  .rr-footer__description { max-width: 36ch; font-size: 12px; line-height: 1.65; }
+  .rr-footer__column h2 { margin-bottom: 12px; }
+  .rr-footer__column ul { gap: 8px; }
+  .rr-footer__contact { gap: 9px; }
+  .rr-footer__bottom { flex-direction: row; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
+  .rr-footer__bottom p { max-width: none; font-size: 10px; line-height: 1.5; }
+}
+
+@media (max-width: 360px) {
+  .rr-brand__logo { width: 108px; }
+  .rr-quote-button { padding: 9px 8px; font-size: 9px; }
+  .rr-header__inner { gap: 6px; }
+}
+
+
+
+/* Prevent mobile page-level horizontal overflow */
+html, body { max-width: 100%; }
+body { overflow-x: clip; }
+*, *::before, *::after { box-sizing: border-box; }
+img, video, iframe, svg { max-width: 100%; }
+
+
+/* Transparent logo treatment and restrained shared UI transitions. */
+.rr-brand { background: transparent !important; padding: 4px 0 !important; border-radius: 0 !important; }
+.rr-brand__logo { filter: drop-shadow(0 2px 7px rgba(0,0,0,.10)); transition: filter .3s ease, width .3s ease; }
+.rr-header.is-scrolled .rr-brand__logo { filter: none; }
+.rr-quote-button { transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease; }
+.rr-quote-button:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(80,15,25,.18); }
+.rr-footer a { transition: color .22s ease, transform .22s ease; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Switch between transparent logo variants for contrast over hero / light header. */
+.rr-brand__logo--light { display: block; }
+.rr-brand__logo--dark { display: none; }
+.rr-header.is-scrolled .rr-brand__logo--light { display: none; }
+.rr-header.is-scrolled .rr-brand__logo--dark { display: block; }
+
+
+/* RubyRoman visual refinement v2: stronger identity, richer footer, no logo plates. */
+.rr-brand {
+  background: transparent !important;
+  padding: 0 !important;
+}
+.rr-brand__logo {
+  width: clamp(205px, 20vw, 258px);
+  max-height: 76px;
+}
+.rr-brand__logo--light { display: block; }
+.rr-brand__logo--dark { display: none; }
+.rr-header.is-scrolled .rr-brand__logo--light { display: none; }
+.rr-header.is-scrolled .rr-brand__logo--dark { display: block; }
+
+.rr-footer {
+  background: #3d050d;
+}
+.rr-footer::before {
+  opacity: 1;
+  filter: saturate(1.22) contrast(1.08);
+}
+.rr-footer__overlay {
+  background: linear-gradient(105deg,
+    rgba(69, 3, 12, .70) 0%,
+    rgba(112, 8, 22, .56) 48%,
+    rgba(57, 3, 12, .70) 100%);
+}
+.rr-footer__brand img {
+  width: min(238px, 100%);
+  padding: 0;
+  background: transparent !important;
+  border-radius: 0;
+  mix-blend-mode: normal;
+}
+.rr-footer__brand {
+  display: inline-flex;
+  max-width: 100%;
+  background: transparent !important;
+  padding: 0 !important;
+}
+@media (max-width: 820px) {
+  .rr-brand__logo { width: clamp(165px, 28vw, 220px); max-height: 64px; }
+}
+@media (max-width: 560px) {
+  .rr-brand__logo { width: clamp(135px, 37vw, 175px); max-height: 54px; }
+  .rr-footer__brand img { width: min(205px, 100%); }
+}
+
+
+/* =========================================================
+   RubyRoman shared shell — finalized sizing and contrast
+   These rules intentionally live in style.css so every page
+   using the shared navbar/footer receives the same treatment.
+   ========================================================= */
+.rr-brand {
+  background: transparent !important;
+  padding: 0 !important;
+}
+.rr-brand__logo {
+  width: clamp(225px, 22vw, 278px);
+  max-height: 82px;
+}
+.rr-header.is-scrolled .rr-brand__logo {
+  filter: drop-shadow(0 1px 1px rgba(20, 10, 10, .06));
+}
+.rr-footer__brand img {
+  width: min(252px, 100%);
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  /* Lift the mark from the scenic image without adding a white plate. */
+  filter: saturate(1.22) drop-shadow(0 2px 5px rgba(20, 0, 3, .48));
+}
+.rr-footer__brand {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.rr-footer__overlay {
+  background: linear-gradient(105deg,
+    rgba(56, 2, 10, .78) 0%,
+    rgba(103, 7, 20, .61) 48%,
+    rgba(43, 2, 9, .78) 100%);
+}
+@media (max-width: 1120px) {
+  .rr-brand__logo { width: clamp(190px, 21vw, 235px); max-height: 70px; }
+}
+@media (max-width: 820px) {
+  .rr-brand__logo { width: clamp(175px, 29vw, 225px); max-height: 64px; }
+  .rr-footer__brand img { width: min(230px, 100%); }
+}
+@media (max-width: 560px) {
+  .rr-brand__logo { width: clamp(145px, 39vw, 180px); max-height: 54px; }
+  .rr-footer__brand img { width: min(210px, 100%); }
+}
+@media (max-width: 360px) {
+  .rr-brand__logo { width: 136px; }
+}
+
+
+/* RubyRoman shared-shell refinement: desktop brand prominence and compact mobile footer */
+@media (min-width: 1121px) {
+  .rr-header__inner { gap: clamp(18px, 2.2vw, 38px); }
+  .rr-brand__logo { width: clamp(235px, 22vw, 285px); max-height: 82px; }
+}
+@media (max-width: 820px) {
+  .rr-brand__logo { width: 158px; max-height: 54px; }
+  .rr-brand { padding: 0; background: transparent; }
+}
+@media (max-width: 560px) {
+  .rr-brand__logo { width: clamp(126px, 34vw, 150px); max-height: 48px; }
+  .rr-footer__content { gap: 20px 16px; }
+  .rr-footer__column h2 { margin-bottom: 10px; font-size: 13px; }
+  .rr-footer__column ul { gap: 7px; }
+  .rr-footer__column a { font-size: 11px; line-height: 1.5; }
+  .rr-footer__contact { gap: 9px; }
+  .rr-footer__contact > a { font-size: 11px; line-height: 1.5; }
+  .rr-socials { gap: 9px; margin-top: 3px; }
+  .rr-socials a { width: 34px; height: 34px; }
+  .rr-footer__bottom { padding-top: 14px; padding-bottom: 14px; }
+}
+.rr-socials a img { display: block; width: 16px; height: 16px; object-fit: contain; }
+.rr-footer__contact .rr-footer__address img { display: block; width: 16px; height: 16px; flex: 0 0 16px; margin-top: 2px; }

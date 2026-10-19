@@ -37,6 +37,42 @@
 
     const year = document.querySelector("[data-rr-year]");
     if (year) year.textContent = String(new Date().getFullYear());
+
+    // Gentle scroll reveals with staggered cards; content stays visible without JS.
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      const revealGroups = [
+        ".rr-home-section-head",
+        ".rr-home-service-card",
+        ".rr-home-highlight",
+        ".rr-home-faq__item",
+        ".rr-home-process__step",
+        ".rr-home-about__copy",
+        ".rr-home-strength",
+        ".rr-home-review-band__content > div",
+        ".rr-home-review-band__content > a",
+        ".rr-home-contact-strip__inner > div",
+        ".rr-home-contact-strip__inner > a",
+        ".rr-home-project-fit__card"
+      ];
+      const revealTargets = [...new Set(revealGroups.flatMap(selector => [...document.querySelectorAll(selector)]))];
+      revealTargets.forEach((el, index) => {
+        el.classList.add("rr-reveal");
+        el.style.setProperty("--rr-reveal-delay", `${(index % 4) * 115}ms`);
+      });
+      if (revealTargets.length) {
+        document.documentElement.classList.add("rr-reveal-ready");
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+        revealTargets.forEach(el => observer.observe(el));
+      }
+    }
   };
 
   // For reusable static HTML pages, add:
