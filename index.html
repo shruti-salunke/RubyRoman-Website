@@ -1,22 +1,173 @@
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home page</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#761c25">
+  <meta name="description" content="Ruby Roman Services LLP provides elevator consultancy, third-party audits, elevator components and rooftop solar EPC solutions in Nashik and North Maharashtra.">
+  <title>Ruby Roman Services LLP | Trusted Solutions. Safer Future.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
-
 <body id="top">
   <div data-rr-component="navbar"></div>
+
   <main>
-    <h1>Welcome to the Home Page</h1>
-    <br>
-    <hr>
-    <br>
-    <h2> Testing home page content </h2> 
-    <br>
-    <hr>
-    <!-- Page content goes here. Add enough top spacing so fixed navbar doesn't cover content. -->
+    <section class="rr-home-hero" aria-labelledby="hero-title">
+      <div class="rr-home-hero__shade"></div>
+      <div class="rr-home-container rr-home-hero__content">
+        <p class="rr-home-eyebrow rr-home-eyebrow--light">ENGINEERING · SAFETY · SOLAR · INFRASTRUCTURE</p>
+        <h1 id="hero-title">Engineering trust.<br><em>Elevating tomorrow.</em></h1>
+        <p class="rr-home-hero__intro">Integrated elevator and rooftop solar solutions built around technical expertise, safety and a more sustainable future.</p>
+        <div class="rr-home-actions">
+          <a class="rr-home-btn rr-home-btn--primary" href="elevator-services.html">Explore our services <span aria-hidden="true">↗</span></a>
+          <a class="rr-home-btn rr-home-btn--ghost" href="contact.html">Talk to our team</a>
+        </div>
+        <div class="rr-home-hero__highlights" aria-label="Our main service areas">
+          <a class="rr-home-highlight rr-home-highlight--copper" href="elevator-services.html">
+            <span class="rr-home-highlight__icon" aria-hidden="true">↕</span>
+            <span class="rr-home-highlight__title">Elevator solutions</span>
+            <span class="rr-home-highlight__text">Consultancy, audits and component support.</span>
+            <span class="rr-home-highlight__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="rr-home-highlight rr-home-highlight--olive" href="elevator-services.html#audits">
+            <span class="rr-home-highlight__icon" aria-hidden="true">◇</span>
+            <span class="rr-home-highlight__title">Safety &amp; audits</span>
+            <span class="rr-home-highlight__text">Independent technical assessment and guidance.</span>
+            <span class="rr-home-highlight__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="rr-home-highlight rr-home-highlight--amber" href="solar-services.html">
+            <span class="rr-home-highlight__icon" aria-hidden="true">☼</span>
+            <span class="rr-home-highlight__title">Rooftop solar EPC</span>
+            <span class="rr-home-highlight__text">From site assessment to commissioning.</span>
+            <span class="rr-home-highlight__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="rr-home-highlight rr-home-highlight--wine" href="contact.html?service=fire-safety">
+            <span class="rr-home-highlight__icon" aria-hidden="true">♧</span>
+            <span class="rr-home-highlight__title">Fire-safety components</span>
+            <span class="rr-home-highlight__text">Reliable components for safer spaces.</span>
+            <span class="rr-home-highlight__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <a class="rr-home-scroll" href="#services"><span></span> Scroll to explore</a>
+    </section>
+
+    <section class="rr-home-services rr-home-section" id="services" aria-labelledby="services-title">
+      <div class="rr-home-container">
+        <div class="rr-home-section-head">
+          <div>
+            <p class="rr-home-eyebrow">OUR EXPERTISE</p>
+            <h2 id="services-title">Reliable systems.<br><em>Smarter infrastructure.</em></h2>
+          </div>
+          <p class="rr-home-section-intro">Practical technical support for vertical transportation and renewable energy—from the first conversation to project completion.</p>
+        </div>
+
+        <div class="rr-home-service-grid">
+          <article class="rr-home-service-card">
+            <div class="rr-home-service-card__image rr-home-service-card__image--elevator" role="img" aria-label="Modern elevator doors in a building"></div>
+            <div class="rr-home-service-card__body">
+              <span class="rr-home-card-icon" aria-hidden="true">↕</span>
+              <p class="rr-home-card-kicker">01 / ELEVATORS</p>
+              <h3>Elevator solutions</h3>
+              <p>Consultancy, technical advisory, modernization guidance and project coordination for dependable vertical mobility.</p>
+              <ul><li>Technical consultancy</li><li>Modernization guidance</li><li>Project coordination</li></ul>
+              <a class="rr-home-text-link" href="elevator-services.html">Explore elevator services <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="rr-home-service-card">
+            <div class="rr-home-service-card__image rr-home-service-card__image--solar" role="img" aria-label="Rooftop solar panels in warm sunlight"></div>
+            <div class="rr-home-service-card__body">
+              <span class="rr-home-card-icon rr-home-card-icon--green" aria-hidden="true">☼</span>
+              <p class="rr-home-card-kicker">02 / RENEWABLE ENERGY</p>
+              <h3>Rooftop solar EPC</h3>
+              <p>Residential, commercial and industrial rooftop solar support, planned around each site and customer requirement.</p>
+              <ul><li>Site survey &amp; system design</li><li>Installation &amp; commissioning</li><li>Documentation support</li></ul>
+              <a class="rr-home-text-link" href="solar-services.html">Explore solar solutions <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="rr-home-service-card rr-home-service-card--compact">
+            <div class="rr-home-service-card__body">
+              <span class="rr-home-card-icon rr-home-card-icon--olive" aria-hidden="true">◇</span>
+              <p class="rr-home-card-kicker">03 / SAFETY &amp; COMPLIANCE</p>
+              <h3>Third-party elevator audits</h3>
+              <p>Independent technical inspections and safety-focused assessments to support compliance and operational reliability.</p>
+              <a class="rr-home-text-link" href="elevator-services.html#audits">Learn about audits <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="rr-home-service-card rr-home-service-card--compact">
+            <div class="rr-home-service-card__body">
+              <span class="rr-home-card-icon rr-home-card-icon--wine" aria-hidden="true">✳</span>
+              <p class="rr-home-card-kicker">04 / COMPONENTS</p>
+              <h3>Elevator &amp; fire-safety components</h3>
+              <p>Component sourcing support for elevator systems and fire-safety requirements, based on project needs.</p>
+              <a class="rr-home-text-link" href="contact.html">Ask about components <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="rr-home-approach" aria-labelledby="approach-title">
+      <div class="rr-home-container">
+        <div class="rr-home-section-head rr-home-section-head--approach">
+          <div><p class="rr-home-eyebrow">OUR APPROACH</p><h2 id="approach-title">A considered path to<br><em>lasting results.</em></h2></div>
+          <p class="rr-home-section-intro">Each project starts with listening, continues with sound technical judgement, and stays focused on reliable delivery and support.</p>
+        </div>
+        <div class="rr-home-process" aria-label="Our five-step approach">
+          <div class="rr-home-process__step"><span class="rr-home-process__number">01</span><span class="rr-home-process__symbol" aria-hidden="true">⌕</span><h3>Understand</h3><p>Your needs</p></div>
+          <span class="rr-home-process__connector" aria-hidden="true">→</span>
+          <div class="rr-home-process__step"><span class="rr-home-process__number">02</span><span class="rr-home-process__symbol" aria-hidden="true">◉</span><h3>Assess</h3><p>The possibilities</p></div>
+          <span class="rr-home-process__connector" aria-hidden="true">→</span>
+          <div class="rr-home-process__step"><span class="rr-home-process__number">03</span><span class="rr-home-process__symbol" aria-hidden="true">✳</span><h3>Recommend</h3><p>The right solution</p></div>
+          <span class="rr-home-process__connector" aria-hidden="true">→</span>
+          <div class="rr-home-process__step"><span class="rr-home-process__number">04</span><span class="rr-home-process__symbol" aria-hidden="true">↗</span><h3>Execute</h3><p>With precision</p></div>
+          <span class="rr-home-process__connector" aria-hidden="true">→</span>
+          <div class="rr-home-process__step"><span class="rr-home-process__number">05</span><span class="rr-home-process__symbol" aria-hidden="true">♡</span><h3>Support</h3><p>For the long term</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rr-home-about rr-home-section" aria-labelledby="about-title">
+      <div class="rr-home-container rr-home-about__layout">
+        <div class="rr-home-about__copy">
+          <p class="rr-home-eyebrow">WHY RUBY ROMAN</p>
+          <h2 id="about-title">Built on experience.<br><em>Driven by trust.</em></h2>
+          <p>Ruby Roman Services LLP is a Nashik-based organization focused on elevator solutions and renewable energy. We bring technical understanding, project coordination and a safety-conscious approach to every engagement.</p>
+          <a class="rr-home-btn rr-home-btn--primary" href="about.html">Get to know us <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="rr-home-strengths">
+          <article class="rr-home-strength"><span aria-hidden="true">◷</span><h3>18+ years</h3><p>Industry experience</p></article>
+          <article class="rr-home-strength"><span aria-hidden="true">◇</span><h3>Safety first</h3><p>Compliance-conscious thinking</p></article>
+          <article class="rr-home-strength"><span aria-hidden="true">✳</span><h3>Technical focus</h3><p>Practical, informed guidance</p></article>
+          <article class="rr-home-strength"><span aria-hidden="true">♡</span><h3>Customer support</h3><p>Communication throughout the project</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="rr-home-review-band" aria-labelledby="reviews-title">
+      <div class="rr-home-review-band__overlay"></div>
+      <div class="rr-home-container rr-home-review-band__content">
+        <div><p class="rr-home-eyebrow rr-home-eyebrow--light">BUILT ON TRUST</p><h2 id="reviews-title">Your project deserves<br><em>thoughtful expertise.</em></h2><p>We value clear communication, technical care and long-term customer relationships.</p></div>
+        <a class="rr-home-btn rr-home-btn--light" href="reviews.html">Read customer reviews <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="rr-home-contact-strip" aria-labelledby="contact-strip-title">
+      <div class="rr-home-container rr-home-contact-strip__inner">
+        <div><p class="rr-home-eyebrow rr-home-eyebrow--light">READY TO GET STARTED?</p><h2 id="contact-strip-title">Let's build a safer, greener future.</h2><p>Tell us what you need. We'll help you explore the next step.</p></div>
+        <a class="rr-home-btn rr-home-btn--primary" href="contact.html">Request a consultation <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
   </main>
+
   <div data-rr-component="footer"></div>
   <script src="js/main.js" defer></script>
 </body>
+</html>
