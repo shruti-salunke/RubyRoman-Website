@@ -1,0 +1,753 @@
+
+/* ========================================
+   ABOUT PAGE — GENERAL
+======================================== */
+
+.rr-about-page {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  color: #202936;
+}
+
+.rr-about-page main {
+  overflow: hidden;
+}
+
+.rr-about-page section {
+  box-sizing: border-box;
+}
+
+
+/* ========================================
+   NAVBAR — TRANSPARENT GLASS EFFECT
+======================================== */
+
+body.rr-about-page .rr-header {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  background: rgba(15, 23, 35, 0.22) !important;
+  background-color: rgba(15, 23, 35, 0.22) !important;
+
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+
+  box-shadow: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* White navbar text over the hero */
+
+body.rr-about-page .rr-nav__link,
+body.rr-about-page .rr-phone {
+  color: #ffffff !important;
+}
+
+body.rr-about-page .rr-chevron {
+  border-color: #ffffff !important;
+}
+
+body.rr-about-page .rr-menu-toggle span {
+  background-color: #ffffff !important;
+}
+
+/* Light logo at the top */
+
+body.rr-about-page .rr-brand__logo--light {
+  display: block !important;
+}
+
+body.rr-about-page .rr-brand__logo--dark {
+  display: none !important;
+}
+
+/* Quote button */
+
+body.rr-about-page .rr-quote-button {
+  background: #761c25 !important;
+  color: #ffffff !important;
+}
+
+/* Navbar after scrolling */
+
+body.rr-about-page .rr-header.is-scrolled {
+  position: fixed !important;
+
+  background: rgba(255, 255, 255, 0.97) !important;
+  background-color: rgba(255, 255, 255, 0.97) !important;
+
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+
+  border-bottom: 1px solid #eeeeee;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+body.rr-about-page .rr-header.is-scrolled .rr-nav__link,
+body.rr-about-page .rr-header.is-scrolled .rr-phone {
+  color: #292929 !important;
+}
+
+body.rr-about-page .rr-header.is-scrolled .rr-chevron {
+  border-color: #292929 !important;
+}
+
+body.rr-about-page .rr-header.is-scrolled .rr-menu-toggle span {
+  background-color: #292929 !important;
+}
+
+body.rr-about-page .rr-header.is-scrolled .rr-brand__logo--light {
+  display: none !important;
+}
+
+body.rr-about-page .rr-header.is-scrolled .rr-brand__logo--dark {
+  display: block !important;
+}
+
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+body.rr-about-page .about-hero {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 650px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 150px 8% 90px;
+  overflow: hidden;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(13, 20, 31, 0.84),
+      rgba(13, 20, 31, 0.28)
+    ),
+    url("../assets/images/home/hero.png") center center / cover no-repeat;
+}
+
+.about-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    0deg,
+    rgba(10, 15, 24, 0.28),
+    transparent 60%
+  );
+
+  pointer-events: none;
+}
+
+.about-hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.about-hero__eyebrow,
+.about-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.about-hero__eyebrow {
+  color: #e8c58f;
+}
+
+.about-hero h1,
+.about-intro h2,
+.founders-heading h2,
+.founders-intro h3,
+.values-heading h2,
+.about-cta h2,
+.founder-details h3 {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.about-hero h1 {
+  margin: 20px 0;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.08;
+  font-weight: 500;
+}
+
+.about-hero h1 em,
+.about-intro h2 em,
+.founders-heading h2 em,
+.values-heading h2 em,
+.about-cta h2 em {
+  color: #e8c58f;
+  font-weight: 500;
+}
+
+.about-hero__content > p:not(.about-hero__eyebrow) {
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.about-hero__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  margin-top: 22px;
+  padding: 15px 22px;
+
+  background: #761c25;
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: background 0.25s ease;
+}
+
+.about-hero__button:hover {
+  background: #59151c;
+}
+
+.about-hero__label {
+  position: absolute;
+  right: 8%;
+  bottom: 32px;
+  z-index: 1;
+
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+
+/* ========================================
+   COMPANY INTRODUCTION
+======================================== */
+
+.about-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 60px;
+
+  padding: 100px 8%;
+  background: #ffffff;
+}
+
+.about-kicker {
+  color: #761c25;
+}
+
+.about-intro h2 {
+  margin: 15px 0;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.2;
+}
+
+.about-intro h2 em {
+  color: #761c25;
+}
+
+.about-intro__copy {
+  color: #555b63;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.about-intro__copy p {
+  margin: 0 0 18px;
+}
+
+
+/* ========================================
+   FOUNDERS SECTION
+======================================== */
+
+.founders-section {
+  padding: 95px 8%;
+  background: #f8f7f5;
+}
+
+.founders-heading {
+  max-width: 700px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.founders-heading h2 {
+  margin: 14px 0;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.2;
+  color: #202936;
+}
+
+.founders-heading h2 em,
+.values-heading h2 em {
+  color: #761c25;
+}
+
+.founders-subtitle {
+  color: #62666d;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Two-column layout */
+
+.founders-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  align-items: center;
+  gap: 70px;
+
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Left-side introduction */
+
+.founders-intro {
+  max-width: 460px;
+}
+
+.founders-accent {
+  display: block;
+  width: 55px;
+  height: 3px;
+  margin-bottom: 25px;
+  background: #761c25;
+}
+
+.founders-side-label {
+  color: #761c25;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.founders-intro h3 {
+  margin: 16px 0;
+  font-size: clamp(30px, 3.5vw, 43px);
+  line-height: 1.25;
+  color: #202936;
+}
+
+.founders-intro > p:not(.founders-side-label) {
+  color: #62666d;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.founders-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 12px;
+  color: #761c25;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.founders-text-link:hover {
+  color: #4f1119;
+}
+
+/* Founder profile on the right */
+
+.founder-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  min-width: 0;
+  padding: 35px 25px;
+
+  background: #ffffff;
+  border: 1px solid #e9e5e0;
+  border-radius: 180px 180px 12px 12px;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.founder-profile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 35px rgba(20, 25, 35, 0.08);
+}
+
+/* Circular image frame */
+
+.founder-image-circle {
+  width: 190px;
+  height: 190px;
+  flex-shrink: 0;
+
+  overflow: hidden;
+  border-radius: 50%;
+  border: 4px solid #761c25;
+  padding: 5px;
+
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+/* Temporary photo placeholder */
+
+.founder-image-placeholder {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: linear-gradient(135deg, #eee9e2, #d9d0c5);
+}
+
+.founder-image-placeholder span {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 52px;
+  color: #761c25;
+}
+
+/* Actual photo style for tomorrow */
+
+.founder-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 50%;
+}
+
+/* Founder details below the image */
+
+.founder-details {
+  width: 100%;
+  padding-top: 25px;
+}
+
+.founder-number {
+  margin: 0 0 12px;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #8b2635;
+}
+
+.founder-details h3 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  color: #202936;
+}
+
+.founder-role {
+  margin: 0 0 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #761c25;
+}
+
+.founder-bio {
+  margin: 0 0 20px;
+  color: #62666d;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.founder-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #761c25;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.founder-link:hover {
+  color: #4f1119;
+}
+
+
+/* ========================================
+   COMPANY VALUES
+======================================== */
+
+.about-values-section {
+  padding: 95px 8%;
+  background: #ffffff;
+}
+
+.values-heading {
+  max-width: 700px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.values-heading h2 {
+  margin: 14px 0;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.2;
+  color: #202936;
+}
+
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.value-card {
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e8e5e1;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+}
+
+.value-number {
+  color: #761c25;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.value-card h3 {
+  margin: 24px 0 12px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  color: #202936;
+}
+
+.value-card p {
+  margin: 0;
+  color: #62666d;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+
+/* ========================================
+   CLOSING SECTION
+======================================== */
+
+.about-cta {
+  padding: 75px 8%;
+  text-align: center;
+  background: #f6f4f1;
+}
+
+.about-cta h2 {
+  max-width: 800px;
+  margin: 15px auto;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.2;
+  color: #202936;
+}
+
+.about-cta h2 em {
+  color: #761c25;
+}
+
+.about-cta > p:not(.about-kicker) {
+  max-width: 600px;
+  margin: 18px auto;
+  color: #62666d;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+  .founders-layout {
+    gap: 35px;
+  }
+
+  .founder-image-circle {
+    width: 165px;
+    height: 165px;
+  }
+
+  .founder-profile {
+    padding: 30px 20px;
+  }
+
+  .about-values {
+    gap: 16px;
+  }
+
+  .value-card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  /* Hero */
+
+  body.rr-about-page .about-hero {
+    min-height: 600px;
+    padding: 140px 7% 80px;
+    background-position: center center;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(38px, 10vw, 58px);
+  }
+
+  .about-hero__content > p:not(.about-hero__eyebrow) {
+    font-size: 15px;
+  }
+
+  .about-hero__label {
+    left: 7%;
+    right: auto;
+    font-size: 9px;
+  }
+
+  /* Introduction */
+
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 65px 7%;
+  }
+
+  /* Founders */
+
+  .founders-section {
+    padding: 65px 7%;
+  }
+
+  .founders-heading {
+    margin-bottom: 35px;
+  }
+
+  .founders-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .founders-intro {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .founders-accent {
+    margin: 0 auto 20px;
+  }
+
+  .founder-profile {
+    width: 100%;
+    max-width: 390px;
+    box-sizing: border-box;
+    justify-self: center;
+    margin: 0 auto;
+    padding: 30px 22px;
+  }
+
+  .founder-image-circle {
+    width: 165px;
+    height: 165px;
+  }
+
+  /* Values */
+
+  .about-values-section {
+    padding: 65px 7%;
+  }
+
+  .about-values {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .value-card {
+    padding: 25px;
+  }
+
+  /* Closing */
+
+  .about-cta {
+    padding: 60px 7%;
+  }
+}
+
+/* FORCE FOUNDER PROFILE TO THE RIGHT */
+
+@media (min-width: 769px) {
+  body.rr-about-page .founders-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 380px !important;
+    align-items: center !important;
+    gap: 60px !important;
+  }
+
+  body.rr-about-page .founders-intro {
+    grid-column: 1 !important;
+    text-align: left !important;
+    justify-self: start !important;
+  }
+
+  body.rr-about-page .founder-profile {
+    grid-column: 2 !important;
+    justify-self: end !important;
+    align-self: center !important;
+    width: 100% !important;
+    max-width: 380px !important;
+    margin: 0 0 0 auto !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* Keep the stacked layout on mobile */
+@media (max-width: 768px) {
+  body.rr-about-page .founders-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  body.rr-about-page .founder-profile {
+    justify-self: center !important;
+    margin: 0 auto !important;
+  }
+}
