@@ -372,3 +372,101 @@ img, video, iframe, svg { max-width: 100%; }
 }
 .rr-socials a img { display: block; width: 16px; height: 16px; object-fit: contain; }
 .rr-footer__contact .rr-footer__address img { display: block; width: 16px; height: 16px; flex: 0 0 16px; margin-top: 2px; }
+
+/* ========================================
+   ABOUT US — TRANSPARENT NAVBAR
+======================================== */
+
+body:has(.about-hero) .rr-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Navbar inner container */
+body:has(.about-hero) .rr-header__inner {
+    background: transparent !important;
+}
+
+/* Navigation links */
+body:has(.about-hero) .rr-nav__link,
+body:has(.about-hero) .rr-phone {
+    color: #ffffff !important;
+}
+
+/* Dropdown arrow */
+body:has(.about-hero) .rr-chevron {
+    border-color: #ffffff !important;
+}
+
+/* Keep the quote button burgundy */
+body:has(.about-hero) .rr-quote-button {
+    background: #761f32 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Keep the light logo visible */
+body:has(.about-hero) .rr-brand__logo--light {
+    display: block !important;
+}
+
+body:has(.about-hero) .rr-brand__logo--dark {
+    display: none !important;
+}
+
+/* Mobile hamburger menu */
+body:has(.about-hero) .rr-menu-toggle span {
+    background-color: #ffffff !important;
+}
+
+/* Dropdown panel stays readable */
+body:has(.about-hero) .rr-dropdown {
+    background: #ffffff;
+}
+
+body:has(.about-hero) .rr-dropdown a {
+    color: #333333 !important;
+}
+
+/* Active link and hover */
+body:has(.about-hero) .rr-nav__link:hover,
+body:has(.about-hero) .rr-nav__link:focus-visible {
+    color: #e8c58f !important;
+}
+
+/* Mobile navigation panel */
+@media (max-width: 768px) {
+    body:has(.about-hero) .rr-header {
+        border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+}
+
+body:has(.about-hero) .about-hero {
+    margin-top: 0;
+    padding-top: 120px;
+}
+
+/* Make sure the hero image fills the entire hero section */
+body:has(.about-hero) .about-hero__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+@media (max-width: 768px) {
+    body:has(.about-hero) .about-hero {
+        padding-top: 140px;
+    }
+}
