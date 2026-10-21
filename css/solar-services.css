@@ -123,3 +123,87 @@
   .rr-solar *::before,
   .rr-solar *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+/* FIX: Solar hero background and text visibility */
+
+.rr-solar .solar-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: #35101c;
+}
+
+.rr-solar .solar-hero__image {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(35, 8, 18, 0.88) 0%,
+            rgba(35, 8, 18, 0.55) 48%,
+            rgba(35, 8, 18, 0.08) 100%
+        ),
+        url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2000&q=90");
+    background-size: cover;
+    background-position: center;
+}
+
+.rr-solar .solar-hero__content {
+    position: relative;
+    z-index: 2;
+    width: min(1180px, calc(100% - 48px));
+    margin-inline: auto;
+    padding-top: 75px;
+    padding-bottom: 75px;
+    color: #fffaf3;
+}
+
+.rr-solar .solar-hero .solar-eyebrow {
+    color: #f0d39c;
+}
+
+.rr-solar .solar-hero h1 {
+    max-width: 780px;
+    color: #fffaf3;
+    font-size: clamp(42px, 5.5vw, 72px);
+    line-height: 1.08;
+    margin: 20px 0;
+}
+
+.rr-solar .solar-hero h1 em {
+    color: #f0d39c;
+}
+
+.rr-solar .solar-hero .solar-hero__copy {
+    max-width: 520px;
+    color: #fffaf3;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+.rr-solar .solar-hero .solar-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 14px 22px;
+    background: #a51f48;
+    color: #fff;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+@media (max-width: 640px) {
+    .rr-solar .solar-hero {
+        min-height: 520px;
+    }
+
+    .rr-solar .solar-hero__content {
+        width: calc(100% - 36px);
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+}
