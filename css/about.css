@@ -751,3 +751,617 @@ body.rr-about-page .about-hero {
     margin: 0 auto !important;
   }
 }
+
+/* ===================================
+   LEADERSHIP — STAGGERED PORTRAIT LAYOUT
+=================================== */
+
+.rr-about-page .founders-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 100px 6% 110px;
+  background:
+    radial-gradient(ellipse at center, #fffdf8 0%, #f5efe4 100%);
+}
+
+.rr-about-page .founders-heading {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+  margin: 0 auto 95px;
+  text-align: center;
+}
+
+.rr-about-page .founders-heading h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(34px, 4vw, 56px);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #30302e;
+}
+
+.rr-about-page .founders-heading h2 em {
+  color: #761c25;
+}
+
+.rr-about-page .founders-subtitle {
+  color: #68635d;
+  line-height: 1.8;
+}
+
+/* Grid: Ganesh left, second founder right, CEO middle below */
+.rr-about-page .founders-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "ganesh . second"
+    ". ceo .";
+  align-items: start;
+  gap: 65px 38px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.rr-about-page .founder-card {
+  position: relative;
+  min-width: 0;
+  padding-top: 65px;
+  animation: founder-appear 0.75s ease both;
+}
+
+.rr-about-page .founder-card--ganesh {
+  grid-area: ganesh;
+  margin-top: 0;
+  animation-delay: 0.1s;
+}
+
+.rr-about-page .founder-card--second {
+  grid-area: second;
+  margin-top: 45px;
+  animation-delay: 0.25s;
+}
+
+.rr-about-page .founder-card--ceo {
+  grid-area: ceo;
+  margin-top: -5px;
+  animation-delay: 0.4s;
+}
+
+/* Profile card */
+.rr-about-page .founder-details {
+  position: relative;
+  min-height: 250px;
+  padding: 100px 27px 30px;
+  border: 1px solid rgba(118, 28, 37, 0.1);
+  border-radius: 5px;
+  background: rgba(255, 253, 248, 0.9);
+  box-shadow: 0 16px 40px rgba(49, 36, 25, 0.09);
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.rr-about-page .founder-card:hover .founder-details {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 50px rgba(49, 36, 25, 0.16);
+}
+
+/* Floating portrait */
+.rr-about-page .founder-image {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  width: clamp(125px, 12vw, 165px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  transform: translateX(-50%);
+  border: 3px solid #fffaf1;
+  border-radius: 50%;
+  background: #e7dfd1;
+  box-shadow:
+    0 0 0 2px #761c25,
+    0 14px 30px rgba(34, 24, 20, 0.22);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.rr-about-page .founder-card:hover .founder-image {
+  transform: translateX(-50%) translateY(-6px) scale(1.04);
+  box-shadow:
+    0 0 0 2px #761c25,
+    0 22px 38px rgba(34, 24, 20, 0.27);
+}
+
+.rr-about-page .founder-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.rr-about-page .founder-image-placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  background: linear-gradient(145deg, #eee3d2, #d8c5b0);
+  color: #761c25;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 32px;
+}
+
+/* Typography */
+.rr-about-page .founder-number {
+  margin: 0 0 12px;
+  color: #761c25;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.rr-about-page .founder-details h3 {
+  margin: 0 0 8px;
+  color: #761c25;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(23px, 2.1vw, 32px);
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.rr-about-page .founder-role {
+  margin: 0 0 18px;
+  color: #4e4944;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rr-about-page .founder-bio {
+  margin: 0;
+  color: #68635d;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+/* Contribution beneath each profile */
+.rr-about-page .founder-contribution {
+  padding: 24px 10px 0;
+  text-align: center;
+}
+
+.rr-about-page .founder-contribution > span {
+  display: block;
+  width: 45px;
+  height: 2px;
+  margin: 0 auto 15px;
+  background: #761c25;
+}
+
+.rr-about-page .founder-contribution h4 {
+  margin: 0 0 10px;
+  color: #761c25;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.rr-about-page .founder-contribution p {
+  max-width: 320px;
+  margin: 0 auto;
+  color: #68635d;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+@keyframes founder-appear {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .rr-about-page .founders-section {
+    padding: 75px 5%;
+  }
+
+  .rr-about-page .founders-grid {
+    gap: 55px 22px;
+  }
+
+  .rr-about-page .founder-details {
+    padding-right: 19px;
+    padding-left: 19px;
+  }
+}
+
+/* Mobile: stack profiles cleanly */
+@media (max-width: 620px) {
+  .rr-about-page .founders-section {
+    padding: 65px 22px 75px;
+  }
+
+  .rr-about-page .founders-heading {
+    margin-bottom: 75px;
+  }
+
+  .rr-about-page .founders-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "ganesh"
+      "second"
+      "ceo";
+    gap: 55px;
+    max-width: 420px;
+  }
+
+  .rr-about-page .founder-card--ganesh,
+  .rr-about-page .founder-card--second,
+  .rr-about-page .founder-card--ceo {
+    margin-top: 0;
+  }
+
+  .rr-about-page .founder-details {
+    min-height: 0;
+    padding: 90px 25px 28px;
+  }
+
+  .rr-about-page .founder-image {
+    width: 135px;
+  }
+
+  .rr-about-page .founder-details h3 {
+    font-size: 29px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .rr-about-page .founder-card {
+    animation: none;
+  }
+
+  .rr-about-page .founder-details,
+  .rr-about-page .founder-image {
+    transition: none;
+  }
+}
+
+/* SCROLL-TRIGGERED FOUNDER IMAGE REVEAL */
+
+.rr-about-page .founder-card {
+  opacity: 0;
+  transform: translateY(45px) scale(0.96);
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Images pop out as their cards enter the viewport */
+.rr-about-page .founder-card .founder-image {
+  transform: translateX(-50%) scale(0.82);
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.7s ease;
+}
+
+.rr-about-page .founder-card.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.rr-about-page .founder-card.is-visible .founder-image {
+  transform: translateX(-50%) scale(1);
+}
+
+/* Hover effect after appearing */
+.rr-about-page .founder-card.is-visible:hover {
+  transform: translateY(-5px);
+}
+
+.rr-about-page .founder-card.is-visible:hover .founder-image {
+  transform: translateX(-50%) translateY(-5px) scale(1.05);
+  box-shadow:
+    0 0 0 2px #761c25,
+    0 22px 38px rgba(34, 24, 20, 0.27);
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .rr-about-page .founder-card,
+  .rr-about-page .founder-card .founder-image {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* SERVICES SECTION */
+.services-section {
+  padding: 90px 6%;
+  background: #f7f4ef;
+}
+
+.services-heading {
+  max-width: 650px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.services-kicker {
+  color: #761c25;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.services-heading h2,
+.services-cta h2 {
+  margin: 14px 0;
+  color: #222936;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(34px, 4vw, 54px);
+}
+
+.services-heading h2 em {
+  color: #761c25;
+}
+
+.services-heading > p:last-child {
+  color: #626775;
+  line-height: 1.7;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.service-card {
+  position: relative;
+  padding: 32px 28px;
+  background: #fff;
+  border: 1px solid #e9e1d8;
+  border-radius: 5px;
+  box-shadow: 0 8px 25px rgba(35, 30, 25, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 38px rgba(35, 30, 25, 0.11);
+}
+
+.service-number {
+  color: #761c25;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.service-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 25px 0;
+  color: #761c25;
+  background: #f7eeee;
+  border-radius: 50%;
+  font-size: 30px;
+}
+
+.service-card h3 {
+  margin: 0 0 14px;
+  color: #222936;
+  font-size: 22px;
+}
+
+.service-card p {
+  min-height: 105px;
+  color: #626775;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.service-card a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #761c25;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.service-card a:hover {
+  text-decoration: underline;
+}
+
+/* CONTACT CTA */
+.services-cta {
+  padding: 80px 6%;
+  text-align: center;
+  background: #f2efec;
+}
+
+.services-cta > p:not(.services-kicker) {
+  max-width: 600px;
+  margin: 18px auto 32px;
+  color: #626775;
+  line-height: 1.8;
+}
+
+.services-cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 19px 28px;
+  background: #761c25;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.services-cta-button:hover {
+  background: #59151c;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 850px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .services-section {
+    padding: 65px 5%;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card p {
+    min-height: 0;
+  }
+
+  .services-cta {
+    padding: 65px 5%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .services-cta-button {
+    transition: none;
+  }
+}
+
+.about-intro-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+  padding: 90px 7%;
+  background: #fffdf9;
+}
+
+.about-intro-image {
+  position: relative;
+  min-width: 0;
+}
+
+.about-intro-image > img {
+  display: block;
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 18px 18px 0 #eee4d9;
+}
+
+.about-image-label {
+  position: absolute;
+  right: -18px;
+  bottom: 25px;
+  padding: 20px 24px;
+  background: #761c25;
+  color: white;
+  box-shadow: 0 10px 25px #00000020;
+}
+
+.about-image-label span {
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.about-image-label p {
+  margin: 7px 0 0;
+  font-size: 13px;
+}
+
+.about-intro-content h2 {
+  margin: 15px 0 24px;
+  color: #222936;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(32px, 3.5vw, 48px);
+  line-height: 1.2;
+}
+
+.about-intro-content h2 em {
+  color: #761c25;
+}
+
+.about-intro-content > p:not(.about-kicker) {
+  color: #626775;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.about-intro-points {
+  display: grid;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.about-intro-points > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.about-intro-points span {
+  color: #761c25;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.about-intro-points p {
+  margin: 0;
+  color: #626775;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.about-intro-points strong {
+  color: #222936;
+  font-size: 15px;
+}
+
+@media (max-width: 800px) {
+  .about-intro-section {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding: 65px 6%;
+  }
+
+  .about-intro-image > img {
+    height: 350px;
+  }
+
+  .about-image-label {
+    right: -5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-intro-image > img {
+    height: 280px;
+  }
+
+  .about-intro-section {
+    padding: 50px 6%;
+  }
+}

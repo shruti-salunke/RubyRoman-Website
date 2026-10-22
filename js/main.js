@@ -106,3 +106,38 @@
     loadComponents();
   }
 })();
+
+/* Reveal leadership profiles when scrolling */
+document.addEventListener("DOMContentLoaded", () => {
+  const founderCards = document.querySelectorAll(
+    ".rr-about-page .founder-card"
+  );
+
+  if (!founderCards.length) return;
+
+  // Keep profiles visible when reduced motion is preferred.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    founderCards.forEach((card) => card.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.2,
+      rootMargin: "0px 0px -40px 0px"
+    }
+  );
+
+  founderCards.forEach((card, index) => {
+    card.style.transitionDelay = `${index * 160}ms`;
+    observer.observe(card);
+  });
+});
