@@ -1,104 +1,162 @@
-
-/* RubyRoman Solar Services - JavaScript */
-
+```javascript
 document.addEventListener("DOMContentLoaded", function () {
+  /* =====================================
+     1. LEARN MORE — EXPAND / COLLAPSE
+  ===================================== */
 
-    // 1. Solar gallery image popup
-    const galleryButtons = document.querySelectorAll(
-        "[data-lightbox-src]"
-    );
+  const learnButtons = document.querySelectorAll(
+    ".rr-solar .solar-learn"
+  );
 
-    const lightbox = document.createElement("div");
-    lightbox.className = "solar-lightbox";
-    lightbox.setAttribute("role", "dialog");
-    lightbox.setAttribute("aria-modal", "true");
-    lightbox.hidden = true;
+  learnButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const details = button.nextElementSibling;
 
-    lightbox.innerHTML = `
-        <button class="solar-lightbox__close"
-                type="button"
-                aria-label="Close image">
-            &times;
-        </button>
-        <img class="solar-lightbox__image" alt="">
-        <p class="solar-lightbox__caption"></p>
-    `;
+      if (!details || !details.classList.contains("solar-more")) {
+        return;
+      }
 
-    document.body.appendChild(lightbox);
+      const isExpanded =
+        button.getAttribute("aria-expanded") === "true";
 
-    const popupImage = lightbox.querySelector(
-        ".solar-lightbox__image"
-    );
-    const popupCaption = lightbox.querySelector(
-        ".solar-lightbox__caption"
-    );
-    const closeButton = lightbox.querySelector(
-        ".solar-lightbox__close"
-    );
+      button.setAttribute("aria-expanded", String(!isExpanded));
+      details.hidden = isExpanded;
 
-    function openPopup(button) {
-        const imageURL = button.dataset.lightboxSrc;
+      button.innerHTML = isExpanded
+        ? 'Learn More <span>＋</span>'
+        : 'Show Less <span>−</span>';
+    });
+  });
 
-        if (!imageURL) return;
 
-        popupImage.src = imageURL;
-        popupImage.alt =
-            button.dataset.lightboxAlt ||
-            button.querySelector("img")?.alt ||
-            "Solar energy photograph";
+  /* =====================================
+     2. CREATE IMAGE POPUP
+  ===================================== */
 
-        popupCaption.textContent = popupImage.alt;
-        lightbox.hidden = false;
-        document.body.classList.add("solar-lightbox-open");
-        closeButton.focus();
+  const lightbox = document.createElement("div");
+
+  lightbox.className = "solar-lightbox";
+  lightbox.setAttribute("role", "dialog");
+  lightbox.setAttribute("aria-modal", "true");
+  lightbox.setAttribute("aria-label", "Enlarged solar service image");
+
+  lightbox.innerHTML = `
+    <button
+      class="solar-lightbox__close"
+      type="button"
+      aria-label="Close image"
+    >×</button>
+
+    <img
+      class="solar-lightbox__image"
+      src=""
+      alt="Enlarged solar service"
+    >
+
+    <p class="solar-lightbox__caption"></p>
+  `;
+
+  document.body.appendChild(lightbox);
+
+  const popupImage = lightbox.querySelector(".solar-lightbox__image");
+  const closeButton = lightbox.querySelector(".solar-lightbox__close");
+  const caption = lightbox.querySelector(".solar-lightbox__caption");
+
+  let previousButton = null;
+
+
+  /* =====================================
+     3. OPEN IMAGE WHEN CLICKED
+  ===================================== */
+
+  const imageButtons = document.querySelectorAll(
+    ".rr-solar [data-lightbox-src]"
+  );
+
+  imageButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const imageSource = button.getAttribute("data-lightbox-src");
+
+      if (!imageSource) {
+        return;
+      }
+
+      const thumbnail = button.querySelector("img");
+
+      previousButton = button;
+      popupImage.src = imageSource;
+      popupImage.alt = thumbnail
+        ? thumbnail.alt
+        : "Enlarged solar service image";
+
+      caption.textContent = popupImage.alt;
+
+      lightbox.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+
+      closeButton.focus();
+    });
+  });
+
+
+  /* =====================================
+     4. CLOSE IMAGE POPUP
+  ===================================== */
+
+  function closeLightbox() {
+    lightbox.classList.remove("is-open");
+    popupImage.removeAttribute("src");
+    document.body.style.overflow = "";
+
+    if (previousButton) {
+      previousButton.focus();
     }
+  }
 
-    function closePopup() {
-        lightbox.hidden = true;
-        popupImage.removeAttribute("src");
-        document.body.classList.remove("solar-lightbox-open");
+  closeButton.addEventListener("click", closeLightbox);
+
+  lightbox.addEventListener("click", function (event) {
+    if (event.target === lightbox) {
+      closeLightbox();
     }
+  });
 
-    galleryButtons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            openPopup(button);
+  document.addEventListener("keydown", function (event) {
+    if (
+      event.key === "Escape" &&
+      lightbox.classList.contains("is-open")
+    ) {
+      closeLightbox();
+    }
+  });
+
+
+  /* =====================================
+     5. SMOOTH SCROLL FOR PAGE LINKS
+  ===================================== */
+
+  const pageLinks = document.querySelectorAll(
+    '.rr-solar a[href^="#"]'
+  );
+
+  pageLinks.forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      const targetId = link.getAttribute("href");
+
+      if (!targetId || targetId === "#") {
+        return;
+      }
+
+      const target = document.querySelector(targetId);
+
+      if (target) {
+        event.preventDefault();
+
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
         });
+      }
     });
-
-    closeButton.addEventListener("click", closePopup);
-
-    lightbox.addEventListener("click", function (event) {
-        if (event.target === lightbox) {
-            closePopup();
-        }
-    });
-
-    document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && !lightbox.hidden) {
-            closePopup();
-        }
-    });
-
-
-    // 2. Smooth scrolling for solar page links
-    document.querySelectorAll(
-        '.rr-solar a[href^="#"]'
-    ).forEach(function (link) {
-
-        link.addEventListener("click", function (event) {
-            const targetID = link.getAttribute("href");
-            const target = document.querySelector(targetID);
-
-            if (!target) return;
-
-            event.preventDefault();
-
-            target.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-        });
-
-    });
-
+  });
 });
