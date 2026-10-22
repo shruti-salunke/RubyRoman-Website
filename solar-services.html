@@ -1,455 +1,450 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description"
-        content="Explore solar energy services and discuss your project with RubyRoman Services LLP.">
+  <title>Solar Services | RubyRoman Services LLP</title>
+  <meta name="description" content="Reliable residential and commercial solar solutions from RubyRoman Services LLP.">
 
-    <title>Solar Services | RubyRoman Services LLP</title>
+  <!-- Existing website styles -->
+  <link rel="stylesheet" href="css/style.css">
 
-    <!-- Existing website styles -->
-    <link rel="stylesheet" href="css/style.css">
+  <!-- Solar page styles -->
+  <link rel="stylesheet" href="css/solar-services.css">
 
-    <!-- Solar page styles -->
-    <link rel="stylesheet" href="css/solar-services.css">
+  <!-- Existing website JavaScript -->
+  <script src="js/main.js" defer></script>
 
-    <!-- Existing navbar and footer loader -->
-    <script src="js/main.js" defer></script>
-
-    <!-- Solar page interactions -->
-    <script src="js/solar-services.js" defer></script>
+  <!-- Solar page JavaScript -->
+  <script src="js/solar-services.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Existing navbar -->
-    <div data-rr-component="navbar"></div>
+  <!-- Existing navbar: keep unchanged -->
+  <div data-rr-component="navbar"></div>
 
-    <main class="rr-solar">
+  <main class="rr-solar">
 
-        <!-- HERO SECTION -->
+    <!-- HERO SECTION -->
+    <section class="solar-hero">
+      <img
+        class="solar-hero__photo"
+        src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2000&q=85"
+        alt="Solar panels in the evening sunlight"
+      >
 
-        <section class="solar-hero">
+      <div class="solar-hero__shade"></div>
 
-            <div class="solar-hero__image">
-                <img
-                    src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2000&q=90"
-                    alt="Solar panels under the evening sunlight">
-            </div>
+      <div class="solar-container solar-hero__inner">
 
-            <div class="solar-wrap solar-hero__content">
+        <div class="solar-breadcrumb">
+          <a href="index.html">Home</a>
+          <span>›</span>
+          <a href="#">Services</a>
+          <span>›</span>
+          <span>Solar Services</span>
+        </div>
 
-                <nav class="solar-breadcrumb" aria-label="Breadcrumb">
-                    <a href="index.html">Home</a>
-                    <span>›</span>
-                    <span>Services</span>
-                    <span>›</span>
-                    <span>Solar Services</span>
-                </nav>
+        <p class="solar-eyebrow solar-eyebrow--light">
+          SOLAR SERVICES
+        </p>
 
-                <p class="solar-eyebrow">SOLAR SERVICES</p>
+        <h1>
+          Harness the Sun.<br>
+          <em>Power a Brighter<br>Tomorrow.</em>
+        </h1>
 
-                <h1>
-                    Harness the Sun.<br>
-                    <em>Power a Brighter Tomorrow.</em>
-                </h1>
+        <p class="solar-hero__intro">
+          At RubyRoman, we provide reliable and efficient solar
+          energy solutions for homes, businesses and industries.
+          From consultation to installation and ongoing support,
+          we help you switch to clean, renewable energy with confidence.
+        </p>
 
-                <p class="solar-hero__copy">
-                    Explore solar energy possibilities for your property
-                    or business. Discuss your requirements and discover
-                    the options suitable for your project.
+        <a class="solar-button" href="#solar-solutions">
+          Explore Our Solar Services <span>→</span>
+        </a>
+
+      </div>
+    </section>
+
+
+    <!-- FOUR SOLAR SERVICE CARDS -->
+    <section class="solar-section solar-solutions" id="solar-solutions">
+
+      <div class="solar-container">
+
+        <div class="solar-section-heading solar-heading-row">
+          <div>
+            <p class="solar-eyebrow">OUR SOLAR SERVICES</p>
+            <h2>Solar <em>Solutions</em> for Every Need.</h2>
+          </div>
+
+          <a class="solar-text-link" href="#solar-contact">
+            Discuss Your Project <span>→</span>
+          </a>
+        </div>
+
+
+        <div class="solar-card-grid">
+
+          <!-- CARD 1 -->
+          <article class="solar-service-card">
+
+            <button
+              class="solar-image-button"
+              type="button"
+              data-lightbox-src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=90"
+              aria-label="Enlarge residential solar image"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=85"
+                alt="Solar panels for a residential property"
+                loading="lazy"
+              >
+            </button>
+
+            <span class="solar-card-icon" aria-hidden="true">⌂</span>
+
+            <div class="solar-card-body">
+              <h3>Residential Solar Systems</h3>
+
+              <p>
+                Custom solar solutions for homes to help reduce
+                energy costs and support sustainable living.
+              </p>
+
+              <button class="solar-learn" type="button" aria-expanded="false">
+                Learn More <span>＋</span>
+              </button>
+
+              <div class="solar-more" hidden>
+                <p>
+                  We help you plan a home solar system based on
+                  your roof, electricity usage and requirements.
                 </p>
 
-                <a href="contact.html?request=solar"
-                   class="solar-button">
-                    Explore Our Solar Services <span>→</span>
-                </a>
+                <ul>
+                  <li>Site assessment and system planning</li>
+                  <li>Panel and inverter options</li>
+                  <li>Installation and after-care guidance</li>
+                </ul>
 
+                <a href="#solar-contact">Request a consultation →</a>
+              </div>
             </div>
 
-        </section>
+          </article>
 
 
-        <!-- FOUR SOLAR SERVICE CARDS -->
+          <!-- CARD 2 -->
+          <article class="solar-service-card">
 
-        <section class="solar-section solar-services-list"
-                 id="solar-services">
+            <button
+              class="solar-image-button"
+              type="button"
+              data-lightbox-src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1800&q=90"
+              aria-label="Enlarge commercial solar image"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=700&q=85"
+                alt="Large solar panel installation"
+                loading="lazy"
+              >
+            </button>
 
-            <div class="solar-wrap">
+            <span class="solar-card-icon" aria-hidden="true">▥</span>
 
-                <div class="solar-section-heading">
+            <div class="solar-card-body">
+              <h3>Commercial Solar Systems</h3>
 
-                    <div>
-                        <p class="solar-eyebrow">OUR SOLAR SERVICES</p>
+              <p>
+                Efficient and scalable solar solutions for offices,
+                shops and commercial establishments.
+              </p>
 
-                        <h2>
-                            Solar <em>Solutions</em> for Every Need.
-                        </h2>
-                    </div>
+              <button class="solar-learn" type="button" aria-expanded="false">
+                Learn More <span>＋</span>
+              </button>
 
-                    <a href="#solar-process" class="solar-text-link">
-                        Explore Our Process →
-                    </a>
-
-                </div>
-
-
-                <div class="solar-info-grid">
-
-                    <!-- CARD 1 -->
-
-                    <article class="solar-info-card">
-
-                        <img
-                            class="solar-service-image"
-                            src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=85"
-                            alt="Residential property surrounded by greenery"
-                            loading="lazy">
-
-                        <div class="solar-info-card__body">
-
-                            <span class="solar-card-icon">⌂</span>
-
-                            <h3>Residential Solar Systems</h3>
-
-                            <p>
-                                Explore solar energy options for homes
-                                based on property conditions and energy
-                                requirements.
-                            </p>
-
-                            <details class="solar-details">
-                                <summary>Learn More <span>→</span></summary>
-
-                                <p>
-                                    A residential solar enquiry may
-                                    involve reviewing available roof
-                                    space, electricity usage and project
-                                    requirements before selecting a
-                                    suitable system.
-                                </p>
-                            </details>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- CARD 2 -->
-
-                    <article class="solar-info-card">
-
-                        <img
-                            class="solar-service-image"
-                            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=85"
-                            alt="Modern commercial building"
-                            loading="lazy">
-
-                        <div class="solar-info-card__body">
-
-                            <span class="solar-card-icon">▦</span>
-
-                            <h3>Commercial Solar Systems</h3>
-
-                            <p>
-                                Consider solar energy possibilities
-                                for commercial spaces and business
-                                properties.
-                            </p>
-
-                            <details class="solar-details">
-                                <summary>Learn More <span>→</span></summary>
-
-                                <p>
-                                    Commercial project planning can
-                                    include understanding electricity
-                                    demand, available installation
-                                    space and site-specific
-                                    requirements.
-                                </p>
-                            </details>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- CARD 3 -->
-
-                    <article class="solar-info-card">
-
-                        <img
-                            class="solar-service-image"
-                            src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=85"
-                            alt="Solar photovoltaic panels"
-                            loading="lazy">
-
-                        <div class="solar-info-card__body">
-
-                            <span class="solar-card-icon">⚒</span>
-
-                            <h3>Installation Services</h3>
-
-                            <p>
-                                Understand the planning and
-                                installation considerations for
-                                a solar energy project.
-                            </p>
-
-                            <details class="solar-details">
-                                <summary>Learn More <span>→</span></summary>
-
-                                <p>
-                                    Installation requirements depend
-                                    on the property, electrical setup,
-                                    equipment and applicable local
-                                    regulations.
-                                </p>
-                            </details>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- CARD 4 -->
-
-                    <article class="solar-info-card">
-
-                        <img
-                            class="solar-service-image"
-                            src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=85"
-                            alt="Electrical power infrastructure"
-                            loading="lazy">
-
-                        <div class="solar-info-card__body">
-
-                            <span class="solar-card-icon">⚙</span>
-
-                            <h3>Maintenance &amp; Support</h3>
-
-                            <p>
-                                Learn about ongoing system care,
-                                maintenance considerations and
-                                performance monitoring.
-                            </p>
-
-                            <details class="solar-details">
-                                <summary>Learn More <span>→</span></summary>
-
-                                <p>
-                                    Maintenance needs vary by system
-                                    type and installation conditions.
-                                    Ask the service provider which
-                                    inspection and support options
-                                    are actually available.
-                                </p>
-                            </details>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-                <p class="solar-gallery-note">
-                    Service descriptions are general information.
-                    Please confirm the availability of each service
-                    with RubyRoman Services LLP.
+              <div class="solar-more" hidden>
+                <p>
+                  We help businesses explore solar solutions that
+                  suit their energy needs and available roof space.
                 </p>
 
+                <ul>
+                  <li>Commercial site assessment</li>
+                  <li>Rooftop solar system planning</li>
+                  <li>Performance and maintenance support</li>
+                </ul>
+
+                <a href="#solar-contact">Discuss a commercial project →</a>
+              </div>
             </div>
 
-        </section>
+          </article>
 
 
-        <!-- WHY CHOOSE RUBYROMAN -->
+          <!-- CARD 3 -->
+          <article class="solar-service-card">
 
-        <section class="solar-section solar-why">
+            <button
+              class="solar-image-button"
+              type="button"
+              data-lightbox-src="https://images.unsplash.com/photo-1624397640148-949b1732bb0a?auto=format&fit=crop&w=1800&q=90"
+              aria-label="Enlarge solar installation image"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1624397640148-949b1732bb0a?auto=format&fit=crop&w=700&q=85"
+                alt="Technician working on solar equipment"
+                loading="lazy"
+              >
+            </button>
 
-            <div class="solar-wrap solar-why__grid">
+            <span class="solar-card-icon" aria-hidden="true">⚒</span>
 
-                <div class="solar-why__content">
+            <div class="solar-card-body">
+              <h3>Installation Services</h3>
 
-                    <p class="solar-eyebrow">WHY CHOOSE RUBYROMAN</p>
+              <p>
+                Professional solar installation with attention
+                to safety, precision and quality.
+              </p>
 
-                    <h2>
-                        A Thoughtful Approach to
-                        <em>Solar Energy.</em>
-                    </h2>
+              <button class="solar-learn" type="button" aria-expanded="false">
+                Learn More <span>＋</span>
+              </button>
 
-                    <p class="solar-why__intro">
-                        Every project is different. Clear communication,
-                        careful planning and understanding your
-                        requirements are important when exploring
-                        solar energy.
-                    </p>
+              <div class="solar-more" hidden>
+                <p>
+                  Our installation process focuses on safe mounting,
+                  proper setup and careful system checks.
+                </p>
 
-                    <div class="solar-benefits">
+                <ul>
+                  <li>Pre-installation coordination</li>
+                  <li>Panel and inverter installation</li>
+                  <li>System checks and handover</li>
+                </ul>
 
-                        <article class="solar-benefit">
-                            <span class="solar-benefit__icon">✓</span>
-                            <h3>Project Planning</h3>
-                            <p>Understand your project requirements.</p>
-                        </article>
-
-                        <article class="solar-benefit">
-                            <span class="solar-benefit__icon">♧</span>
-                            <h3>Energy Awareness</h3>
-                            <p>Explore renewable energy possibilities.</p>
-                        </article>
-
-                        <article class="solar-benefit">
-                            <span class="solar-benefit__icon">₹</span>
-                            <h3>Cost Clarity</h3>
-                            <p>Request a quotation for your project.</p>
-                        </article>
-
-                        <article class="solar-benefit">
-                            <span class="solar-benefit__icon">◎</span>
-                            <h3>Communication</h3>
-                            <p>Discuss your needs and next steps.</p>
-                        </article>
-
-                    </div>
-
-                </div>
-
-                <div class="solar-why__visual">
-
-                    <img
-                        src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=85"
-                        alt="Solar panels installed on a property"
-                        loading="lazy">
-
-                </div>
-
+                <a href="#solar-contact">Plan an installation →</a>
+              </div>
             </div>
 
-        </section>
+          </article>
 
 
-        <!-- FOUR PROCESS STEPS -->
+          <!-- CARD 4 -->
+          <article class="solar-service-card">
 
-        <section class="solar-section solar-process"
-                 id="solar-process">
+            <button
+              class="solar-image-button"
+              type="button"
+              data-lightbox-src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1800&q=90"
+              aria-label="Enlarge solar maintenance image"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=700&q=85"
+                alt="Technician inspecting electrical equipment"
+                loading="lazy"
+              >
+            </button>
 
-            <div class="solar-wrap">
+            <span class="solar-card-icon" aria-hidden="true">⚙</span>
 
-                <div class="solar-section-heading">
+            <div class="solar-card-body">
+              <h3>Maintenance &amp; Support</h3>
 
-                    <div>
-                        <p class="solar-eyebrow">OUR PROCESS</p>
+              <p>
+                Regular maintenance to help keep your solar
+                system working reliably.
+              </p>
 
-                        <h2>
-                            From <em>Consultation</em> to Clean Energy.
-                        </h2>
-                    </div>
+              <button class="solar-learn" type="button" aria-expanded="false">
+                Learn More <span>＋</span>
+              </button>
 
-                </div>
+              <div class="solar-more" hidden>
+                <p>
+                  Periodic checks and practical support can help
+                  you monitor your solar system's performance.
+                </p>
 
+                <ul>
+                  <li>Visual and performance inspections</li>
+                  <li>Help identifying system issues</li>
+                  <li>Maintenance recommendations</li>
+                </ul>
 
-                <div class="solar-process__grid">
-
-                    <article class="solar-step">
-                        <span class="solar-step__number">01</span>
-                        <span class="solar-step__icon">☏</span>
-
-                        <h3>Consultation</h3>
-
-                        <p>
-                            Discuss your energy needs, property
-                            and project goals.
-                        </p>
-                    </article>
-
-
-                    <article class="solar-step">
-                        <span class="solar-step__number">02</span>
-                        <span class="solar-step__icon">▤</span>
-
-                        <h3>Planning</h3>
-
-                        <p>
-                            Review project requirements and
-                            possible next steps.
-                        </p>
-                    </article>
-
-
-                    <article class="solar-step">
-                        <span class="solar-step__number">03</span>
-                        <span class="solar-step__icon">⚒</span>
-
-                        <h3>Implementation</h3>
-
-                        <p>
-                            Confirm the proposed work and
-                            responsibilities before proceeding.
-                        </p>
-                    </article>
-
-
-                    <article class="solar-step">
-                        <span class="solar-step__number">04</span>
-                        <span class="solar-step__icon">♡</span>
-
-                        <h3>Ongoing Support</h3>
-
-                        <p>
-                            Discuss available maintenance and
-                            support arrangements.
-                        </p>
-                    </article>
-
-                </div>
-
+                <a href="#solar-contact">Ask about support →</a>
+              </div>
             </div>
 
-        </section>
+          </article>
+
+        </div>
+      </div>
+    </section>
 
 
-        <!-- CONTACT BANNER -->
+    <!-- WHY CHOOSE RUBYROMAN -->
+    <section class="solar-section solar-why">
 
-        <section class="solar-cta">
+      <div class="solar-container solar-why-grid">
 
-            <div class="solar-cta__image">
-                <img
-                    src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2000&q=85"
-                    alt=""
-                    loading="lazy">
+        <div class="solar-why-content">
+
+          <p class="solar-eyebrow">WHY CHOOSE RUBYROMAN</p>
+
+          <h2>
+            Why Choose <em>RubyRoman</em><br>
+            Solar Services?
+          </h2>
+
+          <div class="solar-benefits">
+
+            <div class="solar-benefit">
+              <span class="solar-benefit-icon">♧</span>
+              <h3>Reliable &amp; Safe</h3>
+              <p>Quality-focused solutions and careful installation.</p>
             </div>
 
-            <div class="solar-wrap solar-cta__inner">
-
-                <div>
-                    <p class="solar-eyebrow">READY TO EXPLORE SOLAR?</p>
-
-                    <h2>Let’s Discuss Your Solar Project.</h2>
-
-                    <p>
-                        Connect with RubyRoman Services LLP to
-                        discuss your requirements.
-                    </p>
-                </div>
-
-                <a href="contact.html?request=solar"
-                   class="solar-button">
-                    Discuss Your Requirements →
-                </a>
-
+            <div class="solar-benefit">
+              <span class="solar-benefit-icon">♧</span>
+              <h3>Eco Friendly</h3>
+              <p>Clean energy for a more sustainable future.</p>
             </div>
 
-        </section>
+            <div class="solar-benefit">
+              <span class="solar-benefit-icon">₹</span>
+              <h3>Cost Effective</h3>
+              <p>Solutions designed around your energy needs.</p>
+            </div>
 
-    </main>
+            <div class="solar-benefit">
+              <span class="solar-benefit-icon">♙</span>
+              <h3>Experienced Team</h3>
+              <p>Skilled professionals with practical expertise.</p>
+            </div>
+
+          </div>
+        </div>
+
+        <button
+          class="solar-why-photo solar-image-button"
+          type="button"
+          data-lightbox-src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1800&q=90"
+          aria-label="Enlarge solar panel photo"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1000&q=85"
+            alt="Solar panels in warm evening light"
+            loading="lazy"
+          >
+        </button>
+
+      </div>
+    </section>
 
 
-    <!-- Existing footer -->
-    <div data-rr-component="footer"></div>
+    <!-- OUR PROCESS -->
+    <section class="solar-section solar-process">
+
+      <div class="solar-container">
+
+        <p class="solar-eyebrow">OUR PROCESS</p>
+
+        <h2>From <em>Consultation</em> to <em>Clean Energy.</em></h2>
+
+        <div class="solar-steps">
+
+          <article class="solar-step">
+            <div class="solar-step-top">
+              <span class="solar-step-number">01</span>
+              <span class="solar-step-icon">▤</span>
+            </div>
+            <h3>Consultation</h3>
+            <p>Understand your energy needs, property and goals.</p>
+          </article>
+
+          <span class="solar-step-arrow">→</span>
+
+          <article class="solar-step">
+            <div class="solar-step-top">
+              <span class="solar-step-number">02</span>
+              <span class="solar-step-icon">▦</span>
+            </div>
+            <h3>Plan &amp; Design</h3>
+            <p>We create a customized solar solution for your needs.</p>
+          </article>
+
+          <span class="solar-step-arrow">→</span>
+
+          <article class="solar-step">
+            <div class="solar-step-top">
+              <span class="solar-step-number">03</span>
+              <span class="solar-step-icon">⚒</span>
+            </div>
+            <h3>Installation</h3>
+            <p>Our team carries out the work with care and precision.</p>
+          </article>
+
+          <span class="solar-step-arrow">→</span>
+
+          <article class="solar-step">
+            <div class="solar-step-top">
+              <span class="solar-step-number">04</span>
+              <span class="solar-step-icon">♧</span>
+            </div>
+            <h3>Support</h3>
+            <p>Ongoing maintenance and support for long-term performance.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- FINAL CALL TO ACTION -->
+    <section class="solar-cta" id="solar-contact">
+
+      <img
+        src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2000&q=85"
+        alt=""
+        loading="lazy"
+      >
+
+      <div class="solar-cta-shade"></div>
+
+      <div class="solar-container solar-cta-content">
+
+        <p class="solar-eyebrow solar-eyebrow--light">
+          READY TO SWITCH TO SOLAR?
+        </p>
+
+        <h2>Let’s Build a Greener Future.</h2>
+
+        <p>
+          Get in touch with RubyRoman for solar solutions
+          tailored to your needs.
+        </p>
+
+        <a class="solar-button" href="contact.html">
+          Discuss Your Requirements <span>→</span>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Existing footer: keep unchanged -->
+  <div data-rr-component="footer"></div>
 
 </body>
 </html>
+```
