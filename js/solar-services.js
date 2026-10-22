@@ -160,3 +160,52 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+
+/* Professional scroll reveal animation */
+document.addEventListener("DOMContentLoaded", function () {
+  const solar = document.querySelector(".rr-solar");
+  if (!solar) return;
+
+  const revealElements = solar.querySelectorAll(
+    ".solar-section > .solar-container, " +
+    ".solar-service-card, " +
+    ".solar-why-content, " +
+    ".solar-why-photo, " +
+    ".solar-step, " +
+    ".solar-cta-content"
+  );
+
+  revealElements.forEach(function (element) {
+    element.classList.add("solar-reveal");
+  });
+
+  if (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    !("IntersectionObserver" in window)
+  ) {
+    revealElements.forEach(function (element) {
+      element.classList.add("is-visible");
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    function (entries, currentObserver) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: "0px 0px -35px 0px"
+    }
+  );
+
+  revealElements.forEach(function (element) {
+    observer.observe(element);
+  });
+});
+
