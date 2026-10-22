@@ -141,3 +141,49 @@ document.addEventListener("DOMContentLoaded", () => {
     observer.observe(card);
   });
 });
+
+/* ABOUT PAGE: reveal leadership cards on scroll */
+(() => {
+  function initFounderReveal() {
+    const cards = document.querySelectorAll(
+      ".rr-about-page .founder-card"
+    );
+
+    if (!cards.length) return;
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      cards.forEach(card => card.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: "0px 0px -30px 0px"
+    });
+
+    cards.forEach((card, index) => {
+      card.style.transitionDelay = `${index * 140}ms`;
+      observer.observe(card);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initFounderReveal,
+      { once: true }
+    );
+  } else {
+    initFounderReveal();
+  }
+})();
