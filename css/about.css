@@ -2536,3 +2536,35 @@ body.rr-about-page .rr-header.is-scrolled .rr-brand__logo--dark {
     padding: 27px 22px;
   }
 }
+/* About hero text animation */
+.about-hero-content {
+  animation: heroTextEnter 0.9s ease-out both;
+}
+
+@keyframes heroTextEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Hero text slideshow animation */
+.about-hero__content {
+  animation: aboutHeroTextIn 1s ease-out both;
+}
+
+@keyframes aboutHeroTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
