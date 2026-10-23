@@ -92,10 +92,13 @@
   transition: background .25s ease, transform .25s ease;
 }
 
+
 .about-button:hover {
-  background: #59151c;
+  background: #5b151e;
+  box-shadow: 0 7px 18px rgba(118, 28, 37, 0.18);
   transform: translateY(-2px);
 }
+
 
 .about-button span {
   font-size: 17px;
@@ -963,5 +966,178 @@ body.rr-about-page .rr-header.is-scrolled .rr-brand__logo--dark {
 
   .rr-about-page .founder-image {
     transform: translateX(-50%);
+  }
+}
+
+/* ==============================
+   FOUNDER STORY SECTION
+============================== */
+
+.rr-about-page .founder-story {
+  max-width: 850px;
+  margin: 55px auto 30px;
+  padding: 38px 42px;
+  position: relative;
+  background: linear-gradient(135deg, #f6f8fc, #eef5ff);
+  border-left: 4px solid #1d4ed8;
+  border-radius: 0 18px 18px 0;
+}
+
+.rr-about-page .founder-story-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.rr-about-page .founder-story-line {
+  display: inline-block;
+  width: 32px;
+  height: 2px;
+  background: #1d4ed8;
+}
+
+.rr-about-page .founder-story-label p {
+  margin: 0;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.rr-about-page .founder-story h3 {
+  margin: 0 0 20px;
+  color: #0b1f3a;
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.25;
+  font-weight: 750;
+}
+
+.rr-about-page .founder-story > p {
+  margin: 0 0 15px;
+  color: #4b5563;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.rr-about-page .founder-story-highlight {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(29, 78, 216, 0.16);
+}
+
+.rr-about-page .founder-story-highlight span {
+  color: #1d4ed8;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.rr-about-page .founder-story-highlight p {
+  margin: 0;
+  color: #0b1f3a;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .rr-about-page .founder-story {
+    margin: 35px 16px 25px;
+    padding: 27px 22px;
+  }
+
+  .rr-about-page .founder-story > p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+/* ==============================
+   FOUNDER STORY — RUBY MAROON
+============================== */
+
+.rr-about-page .founder-story {
+  max-width: 850px;
+  margin: 55px auto 30px;
+  padding: 38px 42px;
+  position: relative;
+  background: linear-gradient(135deg, #fffaf5, #f5ebe5);
+  border-left: 4px solid #761c25;
+  border-radius: 0 18px 18px 0;
+}
+
+.rr-about-page .founder-story-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.rr-about-page .founder-story-line {
+  display: inline-block;
+  width: 32px;
+  height: 2px;
+  background: #761c25;
+}
+
+.rr-about-page .founder-story-label p {
+  margin: 0;
+  color: #761c25;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.rr-about-page .founder-story h3 {
+  margin: 0 0 20px;
+  color: #202936;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.rr-about-page .founder-story > p {
+  margin: 0 0 15px;
+  color: #626775;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.rr-about-page .founder-story-highlight {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(118, 28, 37, 0.18);
+}
+
+.rr-about-page .founder-story-highlight span {
+  color: #761c25;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.rr-about-page .founder-story-highlight p {
+  margin: 0;
+  color: #202936;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .rr-about-page .founder-story {
+    margin: 35px 16px 25px;
+    padding: 27px 22px;
+  }
+
+  .rr-about-page .founder-story > p {
+    font-size: 14px;
+    line-height: 1.8;
   }
 }
