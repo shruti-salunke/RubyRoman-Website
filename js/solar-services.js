@@ -1,4 +1,4 @@
-```javascript
+
 document.addEventListener("DOMContentLoaded", function () {
   /* =====================================
      1. LEARN MORE — EXPAND / COLLAPSE
