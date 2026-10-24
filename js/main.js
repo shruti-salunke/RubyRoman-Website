@@ -6,6 +6,18 @@
     const dropdownToggle = document.querySelector(".rr-nav__dropdown-toggle");
     const dropdownGroup = dropdownToggle?.closest(".rr-nav__group");
 
+    if (nav) {
+      const currentPage = window.location.pathname.split("/").filter(Boolean).pop() || "index.html";
+      nav.querySelectorAll("a[href]").forEach(link => {
+        const linkedPage = new URL(link.href, window.location.href).pathname.split("/").filter(Boolean).pop() || "index.html";
+        if (linkedPage === currentPage) link.setAttribute("aria-current", "page");
+      });
+      if (dropdownGroup?.querySelector('[aria-current="page"]')) {
+        dropdownToggle?.classList.add("is-current");
+        dropdownToggle?.setAttribute("aria-current", "page");
+      }
+    }
+
     if (header) {
       const updateHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 32);
       updateHeader();
@@ -104,5 +116,86 @@
     document.addEventListener("DOMContentLoaded", loadComponents, { once: true });
   } else {
     loadComponents();
+  }
+})();
+
+/* Reveal leadership profiles when scrolling */
+document.addEventListener("DOMContentLoaded", () => {
+  const founderCards = document.querySelectorAll(
+    ".rr-about-page .founder-card"
+  );
+
+  if (!founderCards.length) return;
+
+  // Keep profiles visible when reduced motion is preferred.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    founderCards.forEach((card) => card.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.2,
+      rootMargin: "0px 0px -40px 0px"
+    }
+  );
+
+  founderCards.forEach((card, index) => {
+    card.style.transitionDelay = `${index * 160}ms`;
+    observer.observe(card);
+  });
+});
+
+/* ABOUT PAGE: reveal leadership cards on scroll */
+(() => {
+  function initFounderReveal() {
+    const cards = document.querySelectorAll(
+      ".rr-about-page .founder-card"
+    );
+
+    if (!cards.length) return;
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      cards.forEach(card => card.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: "0px 0px -30px 0px"
+    });
+
+    cards.forEach((card, index) => {
+      card.style.transitionDelay = `${index * 140}ms`;
+      observer.observe(card);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initFounderReveal,
+      { once: true }
+    );
+  } else {
+    initFounderReveal();
   }
 })();

@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Explore fire protection and safety solutions from Ruby Roman Services LLP."
+  >
+
+  <meta name="theme-color" content="#761c25">
+
+  <title>Fire &amp; Safety Solutions | Ruby Roman Services LLP</title>
+
+  <!-- Existing website stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Fire & Safety page styles -->
+  <style>
+    .fs-page {
+      --fs-wine: #761c25;
+      --fs-wine-dark: #55141b;
+      --fs-cream: #f8f5f0;
+      --fs-ink: #25252a;
+      --fs-muted: #66666d;
+      --fs-border: #e9e2dc;
+
+      color: var(--fs-ink);
+      font-family: inherit;
+      overflow: hidden;
+    }
+
+    .fs-page *,
+    .fs-page *::before,
+    .fs-page *::after {
+      box-sizing: border-box;
+    }
+
+    .fs-page img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .fs-page a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .fs-container {
+      width: min(1200px, 88%);
+      margin-inline: auto;
+    }
+
+    .fs-eyebrow {
+      display: inline-block;
+      color: var(--fs-wine);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    /* HERO */
+
+    .fs-hero {
+      background: var(--fs-cream);
+      padding: 76px 0;
+    }
+
+    .fs-hero__inner {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      align-items: center;
+      gap: 58px;
+    }
+
+    .fs-hero__content h1 {
+      max-width: 650px;
+      margin: 16px 0 20px;
+      color: var(--fs-ink);
+      font-size: clamp(36px, 4.6vw, 58px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.12;
+    }
+
+    .fs-hero__content p {
+      max-width: 550px;
+      margin: 0;
+      color: var(--fs-muted);
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    .fs-button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 28px;
+      padding: 14px 24px;
+      border: 1px solid var(--fs-wine);
+      border-radius: 999px;
+      background: var(--fs-wine);
+      color: #fff !important;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+      text-decoration: none !important;
+      transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+    }
+
+    .fs-button:hover {
+      transform: translateY(-2px);
+      background: var(--fs-wine-dark);
+    }
+
+    .fs-button:focus-visible {
+      outline: 3px solid #bd8790;
+      outline-offset: 4px;
+    }
+
+    .fs-hero__visual {
+      position: relative;
+      min-width: 0;
+      margin-top: 60px;
+    }
+
+    .fs-hero__image {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 18px;
+      background: #e5ded7;
+    }
+
+    .fs-hero__image-note {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      left: 16px;
+      padding: 16px 18px;
+      border: 1px solid #ffffff50;
+      border-radius: 12px;
+      background: #20242cdb;
+      color: #fff;
+      font-size: 13px;
+      line-height: 1.6;
+      backdrop-filter: blur(8px);
+    }
+
+    /* BENEFITS STRIP */
+
+    .fs-benefits {
+      padding: 27px 0;
+      border-bottom: 1px solid var(--fs-border);
+      background: #fff;
+    }
+
+    .fs-benefits__grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .fs-benefit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--fs-ink);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .fs-benefit__icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      place-items: center;
+      border-radius: 50%;
+      background: #f7e9e8;
+      color: var(--fs-wine);
+      font-size: 20px;
+    }
+
+    /* SHARED SECTION STYLING */
+
+    .fs-section {
+      padding: 82px 0;
+    }
+
+    .fs-section-heading {
+      max-width: 740px;
+      margin: 0 auto 44px;
+      text-align: center;
+    }
+
+    .fs-section-heading h2,
+    .fs-why__content h2 {
+      margin: 13px 0 16px;
+      color: var(--fs-ink);
+      font-size: clamp(29px, 3.6vw, 43px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.2;
+    }
+
+    .fs-section-heading p,
+    .fs-why__content > p {
+      margin: 0;
+      color: var(--fs-muted);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    /* SERVICE CARDS */
+
+    
+    .fs-service-card__image {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 640px) {
+      .fs-service-card__image {
+        height: 220px;
+      }
+    }
+
+
+    .fs-services {
+      background: #fff;
+    }
+
+    .fs-service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .fs-service-card {
+      min-width: 0;
+      padding: 30px 26px;
+      border: 1px solid var(--fs-border);
+      border-radius: 15px;
+      background: #fff;
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .fs-service-card:hover {
+      transform: translateY(-5px);
+      border-color: #d9b7b8;
+      box-shadow: 0 14px 32px #30201a0d;
+    }
+
+    .fs-service-card__icon {
+      display: grid;
+      width: 54px;
+      height: 54px;
+      place-items: center;
+      border-radius: 14px;
+      background: #f8e9e8;
+      font-size: 25px;
+    }
+
+    .fs-service-card h3 {
+      margin: 21px 0 11px;
+      color: var(--fs-ink);
+      font-size: 19px;
+      font-weight: 750;
+      line-height: 1.4;
+    }
+
+    .fs-service-card p {
+      margin: 0;
+      color: var(--fs-muted);
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .fs-service-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      color: var(--fs-wine) !important;
+      font-size: 13px;
+      font-weight: 750;
+      text-decoration: none !important;
+    }
+
+    .fs-service-card__link:hover {
+      text-decoration: underline !important;
+    }
+
+    /* WHY CHOOSE US */
+
+    .fs-why {
+      background: var(--fs-cream);
+    }
+
+    .fs-why__inner {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .fs-why__content h2 {
+      max-width: 600px;
+    }
+
+    .fs-why__content > p {
+      max-width: 580px;
+    }
+
+    .fs-why__list {
+      display: grid;
+      gap: 16px;
+      margin: 26px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .fs-why__list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: #55545b;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .fs-why__check {
+      display: grid;
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+      place-items: center;
+      border-radius: 50%;
+      background: #ead4d4;
+      color: var(--fs-wine);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .fs-why__panel {
+      padding: 38px;
+      border: 1px solid #e9dfd6;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 15px 40px #30201a08;
+    }
+
+    .fs-why__panel-mark {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: center;
+      margin-bottom: 22px;
+      border-radius: 16px;
+      background: var(--fs-wine);
+      color: #fff;
+      font-size: 27px;
+    }
+
+    .fs-why__panel h3 {
+      margin: 0 0 14px;
+      color: var(--fs-ink);
+      font-size: 25px;
+      line-height: 1.35;
+    }
+
+    .fs-why__panel p {
+      margin: 0;
+      color: var(--fs-muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* ENQUIRY CTA */
+
+    .fs-cta {
+      padding: 72px 0;
+      background: #22252c;
+      color: #fff;
+      text-align: center;
+    }
+
+    .fs-cta__inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .fs-cta .fs-eyebrow {
+      color: #e7bfc2;
+    }
+
+    .fs-cta h2 {
+      margin: 14px 0;
+      color: #fff;
+      font-size: clamp(29px, 3.7vw, 43px);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .fs-cta p {
+      margin: 0;
+      color: #dedee2;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .fs-cta .fs-button {
+      border-color: #fff;
+      background: #fff;
+      color: var(--fs-wine) !important;
+    }
+
+    .fs-cta .fs-button:hover {
+      background: #f5e9e9;
+    }
+
+    
+/* PREMIUM SCROLL REVEAL ANIMATIONS */
+
+.fs-page .fs-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--fs-reveal-delay, 0ms);
+}
+
+.fs-page .fs-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero: content and image enter from opposite sides */
+
+.fs-page .fs-hero__content.fs-reveal {
+  transform: translateX(-28px);
+}
+
+.fs-page .fs-hero__visual.fs-reveal {
+  transform: translateX(28px);
+}
+
+.fs-page .fs-hero__content.fs-reveal.is-visible,
+.fs-page .fs-hero__visual.fs-reveal.is-visible {
+  transform: translate(0, 0);
+}
+
+/* Service cards appear in a gentle sequence */
+
+.fs-page .fs-service-card:nth-child(3n + 1) {
+  --fs-reveal-delay: 0ms;
+}
+
+.fs-page .fs-service-card:nth-child(3n + 2) {
+  --fs-reveal-delay: 120ms;
+}
+
+.fs-page .fs-service-card:nth-child(3n) {
+  --fs-reveal-delay: 240ms;
+}
+
+/* Benefits appear with a subtle stagger */
+
+.fs-page .fs-benefit:nth-child(1) {
+  --fs-reveal-delay: 0ms;
+}
+
+.fs-page .fs-benefit:nth-child(2) {
+  --fs-reveal-delay: 100ms;
+}
+
+.fs-page .fs-benefit:nth-child(3) {
+  --fs-reveal-delay: 200ms;
+}
+
+.fs-page .fs-benefit:nth-child(4) {
+  --fs-reveal-delay: 300ms;
+}
+
+/* Accessibility: disable movement for reduced-motion users */
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-page .fs-reveal,
+  .fs-page .fs-hero__content.fs-reveal,
+  .fs-page .fs-hero__visual.fs-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0ms;
+  }
+}
+
+
+    /* ACCESSIBILITY */
+
+    @media (prefers-reduced-motion: reduce) {
+      .fs-page *,
+      .fs-page *::before,
+      .fs-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    
+
+    /* TABLET */
+
+    @media (max-width: 900px) {
+      .fs-hero {
+        padding: 58px 0;
+      }
+
+      .fs-hero__inner {
+        gap: 32px;
+      }
+
+      .fs-hero__image {
+        height: 350px;
+      }
+
+      .fs-benefits__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 22px;
+      }
+
+      .fs-service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .fs-why__inner {
+        gap: 32px;
+      }
+
+      .fs-why__panel {
+        padding: 28px;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 640px) {
+      .fs-container {
+        width: 90%;
+      }
+
+      .fs-hero {
+        padding: 44px 0;
+      }
+
+      .fs-hero__inner,
+      .fs-why__inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+      }
+
+      .fs-hero__content h1 {
+        font-size: clamp(34px, 9vw, 46px);
+        letter-spacing: -0.8px;
+      }
+
+      .fs-hero__content p {
+        font-size: 14px;
+      }
+
+      .fs-hero__image {
+        height: 280px;
+        border-radius: 14px;
+      }
+
+      .fs-benefits {
+        padding: 22px 0;
+      }
+
+      .fs-benefits__grid {
+        gap: 18px 10px;
+      }
+
+      .fs-benefit {
+        justify-content: flex-start;
+        font-size: 12px;
+      }
+
+      .fs-benefit__icon {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        font-size: 17px;
+      }
+
+      .fs-section {
+        padding: 55px 0;
+      }
+
+      .fs-section-heading {
+        margin-bottom: 30px;
+      }
+
+      .fs-section-heading h2,
+      .fs-why__content h2 {
+        font-size: 30px;
+      }
+
+      .fs-service-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      .fs-service-card {
+        padding: 25px;
+      }
+
+      .fs-why__panel {
+        padding: 27px;
+      }
+
+      .fs-cta {
+        padding: 54px 5%;
+      }
+
+      .fs-button {
+        max-width: 100%;
+        padding: 14px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Reuse the existing shared navbar -->
+  <div data-rr-component="navbar"></div>
+
+  <main class="fs-page">
+
+    <!-- HERO -->
+    <section class="fs-hero">
+      <div class="fs-container fs-hero__inner">
+
+        <div class="fs-hero__content">
+          <span class="fs-eyebrow">Protecting What Matters</span>
+
+          <h1>Fire &amp; Safety Solutions for a Safer Tomorrow</h1>
+
+          <p>
+            Explore fire protection and workplace safety solutions designed
+            around your building, business and operational requirements.
+            Let's discuss how to prepare your facility for greater safety.
+          </p>
+
+          <a
+            class="fs-button"
+            href="contact.html?service=fire-safety#inquiry"
+          >
+            Discuss Your Requirements
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="fs-hero__visual">
+          <img
+            class="fs-hero__image"
+            src="assets/images/fire-safety/hero-image.jpg"
+            alt="Industrial facility and infrastructure"
+            fetchpriority="high">
+
+      </div>
+    </section>
+
+    <!-- KEY BENEFITS -->
+    <section class="fs-benefits" aria-label="Our priorities">
+      <div class="fs-container fs-benefits__grid">
+
+        <div class="fs-benefit">
+          <span class="fs-benefit__icon" aria-hidden="true">◇</span>
+          <span>Enhanced Safety</span>
+        </div>
+
+        <div class="fs-benefit">
+          <span class="fs-benefit__icon" aria-hidden="true">✓</span>
+          <span>Compliance Support</span>
+        </div>
+
+        <div class="fs-benefit">
+          <span class="fs-benefit__icon" aria-hidden="true">◎</span>
+          <span>Reliable Solutions</span>
+        </div>
+
+        <div class="fs-benefit">
+          <span class="fs-benefit__icon" aria-hidden="true">♧</span>
+          <span>Expert Guidance</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="fs-section fs-services">
+      <div class="fs-container">
+
+        <div class="fs-section-heading">
+          <span class="fs-eyebrow">Our Services</span>
+
+          <h2>Comprehensive Fire &amp; Safety Services</h2>
+
+          <p>
+            Every facility has different needs. Explore the areas you can
+            enquire about and contact our team to discuss your requirements.
+          </p>
+        </div>
+
+        <div class="fs-service-grid">
+
+          <article class="fs-service-card">
+
+            <img
+              class="fs-service-card__image"
+              src="assets/images/fire-safety/fire-extinguisher.jpg"
+              alt="Fire extinguisher for workplace fire protection"
+              loading="lazy"
+            >
+
+            <span class="fs-service-card__icon" aria-hidden="true">🧯</span>
+            
+            <h3>Fire Extinguishers</h3>
+            <p>
+              Explore fire extinguisher options suited to different
+              environments and potential fire risks.
+            </p>
+            <a class="fs-service-card__link"
+               href="contact.html?service=fire-safety#inquiry">
+              Make an enquiry <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="fs-service-card">
+             <img
+              class="fs-service-card__image"
+              src="assets/images/fire-safety/fire-alarm.jpg"
+              alt="Fire alarm system for commercial buildings"
+              loading="lazy"
+            > 
+            <span class="fs-service-card__icon" aria-hidden="true">🚨</span>
+            <h3>Fire Alarm Systems</h3>
+            <p>
+              Discuss fire detection and alarm system requirements for
+              your building or workplace.
+            </p>
+            <a class="fs-service-card__link"
+               href="contact.html?service=fire-safety#inquiry">
+              Make an enquiry <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="fs-service-card">
+            <img
+              class="fs-service-card__image"
+              src="assets/images/fire-safety/fire-hydrant.jpg"
+              alt="Fire hydrant system for commercial buildings"
+              loading="lazy"
+            >
+            <span class="fs-service-card__icon" aria-hidden="true">💧</span>
+            <h3>Fire Hydrant Systems</h3>
+            <p>
+              Enquire about hydrant and water-based fire protection
+              solutions for your facility.
+            </p>
+            <a class="fs-service-card__link"
+               href="contact.html?service=fire-safety#inquiry">
+              Make an enquiry <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="fs-service-card">
+            <img
+              class="fs-service-card__image"
+              src="assets/images/fire-safety/fire-safety-planning.png"
+              alt="Fire safety planning for commercial buildings"
+              loading="lazy"
+            >
+            <span class="fs-service-card__icon" aria-hidden="true">🏢</span>
+            <h3>Fire Safety Planning</h3>
+            <p>
+              Discuss fire safety considerations for offices, commercial
+              properties and other facilities.
+            </p>
+            <a class="fs-service-card__link"
+               href="contact.html?service=fire-safety#inquiry">
+              Make an enquiry <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="fs-service-card">
+            <img
+              class="fs-service-card__image"
+              src="assets/images/fire-safety/safety-equipment.jpg"
+              alt="Fire safety planning for commercial buildings"
+              loading="lazy"
+            >
+            <span class="fs-service-card__icon" aria-hidden="true">🦺</span>
+            <h3>Safety Equipment</h3>
+            <p>
+              Explore workplace safety equipment options for your
+              operating environment.
+            </p>
+            <a class="fs-service-card__link"
+               href="contact.html?service=fire-safety#inquiry">
+              Make an enquiry <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="fs-service-card">
+            <img
+              class="fs-service-card__image"
+              src="assets/images/fire-safety/inspection-maintenance.jpg"
+              alt="Inspection and maintenance of fire protection equipment"
+              loading="lazy"
+            >
+            <span class="fs-service-card__icon" aria-hidden="true">📋</span>
+            <h3>Inspection &amp; Maintenance</h3>
+            <p>
+              Discuss inspection and maintenance requirements for
+              your fire protection equipment.
+            </p>
+            <a class="fs-service-card__link"
+               href="contact.html?service=fire-safety#inquiry">
+              Make an enquiry <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="fs-section fs-why">
+      <div class="fs-container fs-why__inner">
+
+        <div class="fs-why__content">
+          <span class="fs-eyebrow">Why Ruby Roman</span>
+
+          <h2>Safety Starts With the Right Preparation</h2>
+
+          <p>
+            Understanding your site's requirements is an important first
+            step towards choosing appropriate fire protection and safety
+            solutions.
+          </p>
+
+          <ul class="fs-why__list">
+            <li>
+              <span class="fs-why__check" aria-hidden="true">✓</span>
+              <span>Solutions discussed around your facility's needs</span>
+            </li>
+
+            <li>
+              <span class="fs-why__check" aria-hidden="true">✓</span>
+              <span>Focus on safety, preparedness and reliability</span>
+            </li>
+
+            <li>
+              <span class="fs-why__check" aria-hidden="true">✓</span>
+              <span>Consideration of applicable safety requirements</span>
+            </li>
+
+            <li>
+              <span class="fs-why__check" aria-hidden="true">✓</span>
+              <span>A straightforward enquiry process</span>
+            </li>
+          </ul>
+
+          <a
+            class="fs-button"
+            href="contact.html?service=fire-safety#inquiry"
+          >
+            Talk to Our Team
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="fs-why__panel">
+          <div class="fs-why__panel-mark" aria-hidden="true">◇</div>
+
+          <h3>Let's discuss your fire safety requirements.</h3>
+
+          <p>
+            Tell us about your building, project or workplace and the
+            fire protection or safety equipment you are looking for.
+            Our team can discuss the next steps with you.
+          </p>
+
+          <a
+            class="fs-button"
+            href="contact.html?service=fire-safety#inquiry"
+          >
+            Contact Us
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FINAL ENQUIRY SECTION -->
+    <section class="fs-cta">
+      <div class="fs-container fs-cta__inner">
+        <span class="fs-eyebrow">Get in Touch</span>
+
+        <h2>Looking for Fire &amp; Safety Solutions?</h2>
+
+        <p>
+          Contact Ruby Roman Services LLP to discuss your project,
+          workplace or facility requirements.
+        </p>
+
+        <a
+          class="fs-button"
+          href="contact.html?service=fire-safety#inquiry"
+        >
+          Enquire Now
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  
+<!-- Reuse the existing shared footer -->
+<div data-rr-component="footer"></div>
+
+<!-- Scroll reveal animations -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const page = document.querySelector(".fs-page");
+
+    if (!page) return;
+
+    const revealSelectors = [
+      ".fs-hero__content",
+      ".fs-hero__visual",
+      ".fs-benefit",
+      ".fs-section-heading",
+      ".fs-service-card",
+      ".fs-why__content",
+      ".fs-why__panel",
+      ".fs-cta__inner"
+    ];
+
+    const revealElements = page.querySelectorAll(
+      revealSelectors.join(", ")
+    );
+
+    // Respect visitors who prefer reduced motion.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      revealElements.forEach((element) => {
+        element.classList.add("is-visible");
+      });
+      return;
+    }
+
+    // If IntersectionObserver is unavailable, show everything normally.
+    if (!("IntersectionObserver" in window)) {
+      revealElements.forEach((element) => {
+        element.classList.add("is-visible");
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+      }
+    );
+
+    revealElements.forEach((element) => {
+      element.classList.add("fs-reveal");
+      observer.observe(element);
+    });
+  });
+</script>
+
+<!-- Existing shared JavaScript -->
+<script src="js/main.js"></script>
+
+</body>
+</html>
