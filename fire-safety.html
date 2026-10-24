@@ -128,6 +128,7 @@
     .fs-hero__visual {
       position: relative;
       min-width: 0;
+      margin-top: 60px;
     }
 
     .fs-hero__image {
@@ -221,6 +222,22 @@
     }
 
     /* SERVICE CARDS */
+
+    
+    .fs-service-card__image {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 640px) {
+      .fs-service-card__image {
+        height: 220px;
+      }
+    }
+
 
     .fs-services {
       background: #fff;
@@ -418,6 +435,84 @@
       background: #f5e9e9;
     }
 
+    
+/* PREMIUM SCROLL REVEAL ANIMATIONS */
+
+.fs-page .fs-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--fs-reveal-delay, 0ms);
+}
+
+.fs-page .fs-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero: content and image enter from opposite sides */
+
+.fs-page .fs-hero__content.fs-reveal {
+  transform: translateX(-28px);
+}
+
+.fs-page .fs-hero__visual.fs-reveal {
+  transform: translateX(28px);
+}
+
+.fs-page .fs-hero__content.fs-reveal.is-visible,
+.fs-page .fs-hero__visual.fs-reveal.is-visible {
+  transform: translate(0, 0);
+}
+
+/* Service cards appear in a gentle sequence */
+
+.fs-page .fs-service-card:nth-child(3n + 1) {
+  --fs-reveal-delay: 0ms;
+}
+
+.fs-page .fs-service-card:nth-child(3n + 2) {
+  --fs-reveal-delay: 120ms;
+}
+
+.fs-page .fs-service-card:nth-child(3n) {
+  --fs-reveal-delay: 240ms;
+}
+
+/* Benefits appear with a subtle stagger */
+
+.fs-page .fs-benefit:nth-child(1) {
+  --fs-reveal-delay: 0ms;
+}
+
+.fs-page .fs-benefit:nth-child(2) {
+  --fs-reveal-delay: 100ms;
+}
+
+.fs-page .fs-benefit:nth-child(3) {
+  --fs-reveal-delay: 200ms;
+}
+
+.fs-page .fs-benefit:nth-child(4) {
+  --fs-reveal-delay: 300ms;
+}
+
+/* Accessibility: disable movement for reduced-motion users */
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-page .fs-reveal,
+  .fs-page .fs-hero__content.fs-reveal,
+  .fs-page .fs-hero__visual.fs-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0ms;
+  }
+}
+
+
     /* ACCESSIBILITY */
 
     @media (prefers-reduced-motion: reduce) {
@@ -428,6 +523,8 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    
 
     /* TABLET */
 
@@ -589,11 +686,6 @@
             alt="Industrial facility and infrastructure"
             fetchpriority="high">
 
-          <div class="fs-hero__image-note">
-            Thoughtful preparation. Reliable solutions. A safer environment.
-          </div>
-        </div>
-
       </div>
     </section>
 
@@ -642,6 +734,14 @@
         <div class="fs-service-grid">
 
           <article class="fs-service-card">
+
+            <img
+              class="fs-service-card__image"
+              src="assets/images/fire-safety/fire-extinguisher.jpg"
+              alt="Fire extinguisher for workplace fire protection"
+              loading="lazy"
+            >
+
             <span class="fs-service-card__icon" aria-hidden="true">🧯</span>
             
             <h3>Fire Extinguishers</h3>
@@ -656,6 +756,12 @@
           </article>
 
           <article class="fs-service-card">
+             <img
+              class="fs-service-card__image"
+              src="assets/images/fire-safety/fire-alarm.jpg"
+              alt="Fire alarm system for commercial buildings"
+              loading="lazy"
+            > 
             <span class="fs-service-card__icon" aria-hidden="true">🚨</span>
             <h3>Fire Alarm Systems</h3>
             <p>
@@ -669,6 +775,12 @@
           </article>
 
           <article class="fs-service-card">
+            <img
+              class="fs-service-card__image"
+              src="assets/images/fire-safety/fire-hydrant.jpg"
+              alt="Fire hydrant system for commercial buildings"
+              loading="lazy"
+            >
             <span class="fs-service-card__icon" aria-hidden="true">💧</span>
             <h3>Fire Hydrant Systems</h3>
             <p>
@@ -682,6 +794,12 @@
           </article>
 
           <article class="fs-service-card">
+            <img
+              class="fs-service-card__image"
+              src="assets/images/fire-safety/fire-safety-planning.png"
+              alt="Fire safety planning for commercial buildings"
+              loading="lazy"
+            >
             <span class="fs-service-card__icon" aria-hidden="true">🏢</span>
             <h3>Fire Safety Planning</h3>
             <p>
@@ -695,6 +813,12 @@
           </article>
 
           <article class="fs-service-card">
+            <img
+              class="fs-service-card__image"
+              src="assets/images/fire-safety/safety-equipment.jpg"
+              alt="Fire safety planning for commercial buildings"
+              loading="lazy"
+            >
             <span class="fs-service-card__icon" aria-hidden="true">🦺</span>
             <h3>Safety Equipment</h3>
             <p>
@@ -708,6 +832,12 @@
           </article>
 
           <article class="fs-service-card">
+            <img
+              class="fs-service-card__image"
+              src="assets/images/fire-safety/inspection-maintenance.jpg"
+              alt="Inspection and maintenance of fire protection equipment"
+              loading="lazy"
+            >
             <span class="fs-service-card__icon" aria-hidden="true">📋</span>
             <h3>Inspection &amp; Maintenance</h3>
             <p>
@@ -817,11 +947,72 @@
 
   </main>
 
-  <!-- Reuse the existing shared footer -->
-  <div data-rr-component="footer"></div>
+  
+<!-- Reuse the existing shared footer -->
+<div data-rr-component="footer"></div>
 
-  <!-- Load the existing component and navigation JavaScript once -->
-  <script src="js/main.js"></script>
+<!-- Scroll reveal animations -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const page = document.querySelector(".fs-page");
+
+    if (!page) return;
+
+    const revealSelectors = [
+      ".fs-hero__content",
+      ".fs-hero__visual",
+      ".fs-benefit",
+      ".fs-section-heading",
+      ".fs-service-card",
+      ".fs-why__content",
+      ".fs-why__panel",
+      ".fs-cta__inner"
+    ];
+
+    const revealElements = page.querySelectorAll(
+      revealSelectors.join(", ")
+    );
+
+    // Respect visitors who prefer reduced motion.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      revealElements.forEach((element) => {
+        element.classList.add("is-visible");
+      });
+      return;
+    }
+
+    // If IntersectionObserver is unavailable, show everything normally.
+    if (!("IntersectionObserver" in window)) {
+      revealElements.forEach((element) => {
+        element.classList.add("is-visible");
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+      }
+    );
+
+    revealElements.forEach((element) => {
+      element.classList.add("fs-reveal");
+      observer.observe(element);
+    });
+  });
+</script>
+
+<!-- Existing shared JavaScript -->
+<script src="js/main.js"></script>
 
 </body>
 </html>
