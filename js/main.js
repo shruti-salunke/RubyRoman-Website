@@ -6,6 +6,18 @@
     const dropdownToggle = document.querySelector(".rr-nav__dropdown-toggle");
     const dropdownGroup = dropdownToggle?.closest(".rr-nav__group");
 
+    if (nav) {
+      const currentPage = window.location.pathname.split("/").filter(Boolean).pop() || "index.html";
+      nav.querySelectorAll("a[href]").forEach(link => {
+        const linkedPage = new URL(link.href, window.location.href).pathname.split("/").filter(Boolean).pop() || "index.html";
+        if (linkedPage === currentPage) link.setAttribute("aria-current", "page");
+      });
+      if (dropdownGroup?.querySelector('[aria-current="page"]')) {
+        dropdownToggle?.classList.add("is-current");
+        dropdownToggle?.setAttribute("aria-current", "page");
+      }
+    }
+
     if (header) {
       const updateHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 32);
       updateHeader();

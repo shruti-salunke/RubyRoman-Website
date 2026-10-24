@@ -57,6 +57,7 @@ body { margin: 0; }
   background: var(--rr-maroon); transition: right .24s ease;
 }
 .rr-nav__link:hover::after, .rr-nav__link:focus-visible::after { right: 0; }
+.rr-nav__link[aria-current="page"]::after, .rr-nav__link.is-current::after { right: 0; }
 .rr-nav__link:hover { color: #f4c9a8; }
 .rr-header.is-scrolled .rr-nav__link:hover { color: var(--rr-maroon); }
 .rr-chevron { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); }
@@ -373,84 +374,6 @@ img, video, iframe, svg { max-width: 100%; }
 .rr-socials a img { display: block; width: 16px; height: 16px; object-fit: contain; }
 .rr-footer__contact .rr-footer__address img { display: block; width: 16px; height: 16px; flex: 0 0 16px; margin-top: 2px; }
 
-/* ========================================
-   ABOUT US — TRANSPARENT NAVBAR
-======================================== */
-
-body:has(.about-hero) .rr-header {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-
-    background: transparent !important;
-    background-color: transparent !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-}
-
-/* Navbar inner container */
-body:has(.about-hero) .rr-header__inner {
-    background: transparent !important;
-}
-
-/* Navigation links */
-body:has(.about-hero) .rr-nav__link,
-body:has(.about-hero) .rr-phone {
-    color: #ffffff !important;
-}
-
-/* Dropdown arrow */
-body:has(.about-hero) .rr-chevron {
-    border-color: #ffffff !important;
-}
-
-/* Keep the quote button burgundy */
-body:has(.about-hero) .rr-quote-button {
-    background: #761f32 !important;
-    color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-}
-
-/* Keep the light logo visible */
-body:has(.about-hero) .rr-brand__logo--light {
-    display: block !important;
-}
-
-body:has(.about-hero) .rr-brand__logo--dark {
-    display: none !important;
-}
-
-/* Mobile hamburger menu */
-body:has(.about-hero) .rr-menu-toggle span {
-    background-color: #ffffff !important;
-}
-
-/* Dropdown panel stays readable */
-body:has(.about-hero) .rr-dropdown {
-    background: #ffffff;
-}
-
-body:has(.about-hero) .rr-dropdown a {
-    color: #333333 !important;
-}
-
-/* Active link and hover */
-body:has(.about-hero) .rr-nav__link:hover,
-body:has(.about-hero) .rr-nav__link:focus-visible {
-    color: #e8c58f !important;
-}
-
-/* Mobile navigation panel */
-@media (max-width: 768px) {
-    body:has(.about-hero) .rr-header {
-        border-bottom-color: rgba(255, 255, 255, 0.12);
-    }
-}
-
 body:has(.about-hero) .about-hero {
     margin-top: 0;
     padding-top: 120px;
@@ -472,6 +395,23 @@ body:has(.about-hero) .about-hero__image {
 }
 
 /* Shared contact details and neutral footer treatment. */
+.rr-header { position: absolute; color: #eae6e1; background: transparent; border-bottom-color: rgba(255,255,255,.16); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.rr-header.is-scrolled { position: fixed; color: #292929; background: rgba(255,255,255,.97); border-bottom-color: #eae6e1; box-shadow: 0 4px 20px rgba(0,0,0,.07); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.rr-header:not(.is-scrolled) .rr-nav__link { color: #fff; }
+.rr-header:not(.is-scrolled) .rr-menu-toggle { color: #fff; }
+.rr-header:not(.is-scrolled) .rr-menu-toggle span { background: #fff; }
+.rr-header.is-scrolled .rr-nav__link { color: #292929; }
+.rr-header.is-scrolled .rr-chevron { border-color: #292929; }
+.rr-header.is-scrolled .rr-menu-toggle { color: #292929; }
+.rr-header.is-scrolled .rr-menu-toggle span { background: #292929; }
+/* Keep the shared desktop navbar anchored consistently on every page. */
+.rr-header { font-family: "DM Sans", Arial, sans-serif; }
+@media (min-width: 1121px) {
+  .rr-header__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .rr-brand { justify-self: start; }
+  .rr-nav { justify-self: center; }
+  .rr-header__actions { justify-self: end; }
+}
 .rr-header__phones { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 12px; font-weight: 600; }
 .rr-header__phones img { width: 16px; height: 16px; object-fit: contain; filter: brightness(0) invert(1); }
 .rr-header__phones a { color: inherit; text-decoration: none; }
