@@ -930,4 +930,59 @@
     transition: none;
   }
 }
+/* FIX: Solar page navbar and hero spacing */
+.rr-solar {
+    width: 100%;
+    overflow: hidden;
+}
 
+.rr-solar .solar-hero {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+}
+
+.rr-solar .solar-hero__content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-top: 55px;
+    padding-bottom: 55px;
+}
+
+.rr-solar .solar-breadcrumb {
+    position: relative;
+    z-index: 3;
+    margin-bottom: 24px;
+}
+
+.rr-solar .solar-hero h1 {
+    max-width: 650px;
+    line-height: 1.05;
+}
+
+.rr-solar .solar-hero__copy {
+    max-width: 540px;
+    line-height: 1.7;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+    .rr-solar .solar-hero {
+        min-height: 500px;
+    }
+
+    .rr-solar .solar-hero__content {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .rr-solar .solar-breadcrumb {
+        margin-bottom: 18px;
+    }
+
+    .rr-solar .solar-hero h1 {
+        font-size: clamp(38px, 10vw, 52px);
+    }
+}
