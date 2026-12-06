@@ -38,3 +38,10 @@ Developed as a collaborative final-year diploma project.
 Shruti Salunke
 
 GitHub: [shruti-salunke](https://github.com/shruti-salunke)
+## Website Preview
+
+### Homepage
+![RubyRoman Homepage](homepage.png)
+
+### Elevator Services
+![Elevator Services](elevator-services.png)
